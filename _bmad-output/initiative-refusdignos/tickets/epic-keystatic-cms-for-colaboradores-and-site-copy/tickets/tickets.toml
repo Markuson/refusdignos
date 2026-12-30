@@ -1,0 +1,59 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Manage Colaboradores via Keystatic"
+description = "The client creates, edits, and deletes collaborator entries from the Keystatic panel."
+verify = "A saved collaborator change updates `src/content/colaboradores/`, and both external and Cloudinary logos render."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-manage-colaboradores-via-keystatic"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Manage Global Settings, Homepage, and Contact Page Copy via Keystatic"
+description = "The client edits site-wide contact, bank, and social details plus the homepage and contact page copy from Keystatic."
+verify = "A `globalSettings` change shows in the footer, contact page, and bank details, with no value still hardcoded."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-manage-global-settings-homepage-and-contact-page-copy-via-ke"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Manage Proyecto Page Copy via Keystatic"
+description = "The client edits the Nuestro Proyecto page's story, values, and impact stats from Keystatic."
+verify = "Adding, removing, or reordering a list item in `proyectoPage` shows on `/proyecto` with no fixed count."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-manage-proyecto-page-copy-via-keystatic"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Manage Únete Page Copy via Keystatic"
+description = "The client edits the Únete page's membership, sponsorship, donation, and FAQ copy from Keystatic."
+verify = "Editing any `unetePage` field shows on `/unete`, with bank details still read from `globalSettings`."
+covers = ["R2"]
+after = [2]
+hitl = false
+risk = "low"
+v6_key = "2-4-manage-únete-page-copy-via-keystatic"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Manage Legal Page Copy via Keystatic"
+description = "The client edits the privacy, terms, and cookie texts from Keystatic. Dropped 2026-09-04: legal copy changes are rare enough to stay a developer task."
+verify = "Editing a legal singleton's `body` or `lastUpdated` shows on its legal page."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-5-manage-legal-page-copy-via-keystatic"

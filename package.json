@@ -9,10 +9,7 @@
     "astro": "astro",
     "lint": "eslint . --ext .js,.ts,.astro",
     "format": "prettier --write \"**/*.{js,ts,astro,md,json}\"",
-    "check": "astro check",
-    "bmad:refresh": "bmad-method install -f -i codex",
-    "bmad:list": "bmad-method list:agents",
-    "bmad:validate": "bmad-method validate"
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",
