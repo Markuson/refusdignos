@@ -12,6 +12,7 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [sitemap(), react(), keystatic()],
   vite: {
+    // @ts-expect-error Astro and @tailwindcss/vite resolve different Vite majors, so their plugin types differ.
     plugins: [tailwindcss()],
   },
 });

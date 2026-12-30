@@ -149,7 +149,6 @@ function LogoFieldInput({
     } else {
       uploadTriggerRef.current?.focus();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Reset the "preview failed to load" flag whenever the stored value
