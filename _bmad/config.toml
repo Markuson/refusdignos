@@ -12,13 +12,8 @@
 
 [core]
 project_name = "refusdignos"
-document_output_language = "Spanish"
 output_folder = "{project-root}/docs"
 
-[modules.bmm]
-planning_artifacts = "{project-root}/_bmad-output/planning-artifacts"
-implementation_artifacts = "{project-root}/_bmad-output/implementation-artifacts"
-project_knowledge = "{project-root}/docs"
 
 [agents.bmad-agent-analyst]
 module = "bmm"
