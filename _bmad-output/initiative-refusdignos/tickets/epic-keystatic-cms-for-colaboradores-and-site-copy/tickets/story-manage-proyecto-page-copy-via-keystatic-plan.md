@@ -2,10 +2,11 @@
 title: 'Manage Proyecto Page Copy via Keystatic'
 type: 'feature'
 created: '2026-09-04'
+ticket: 3
 status: 'done'
 review_loop_iteration: 0
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md']
-baseline_commit: '64bbba0c24059b3b47168c6eb7b667ab1c3014b2'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-2-context.md']
+baseline_revision: '64bbba0c24059b3b47168c6eb7b667ab1c3014b2'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -78,35 +79,49 @@ Numbers embedded in `historiaParagraph3`'s prose ("15 refugios", "seis nuevos ca
 **Schema (new singleton)**
 
 - Entry point: the new `proyectoPage` singleton, mirroring the `contactoPage` pattern immediately above it.
-  [`keystatic.config.ts:442`](../../keystatic.config.ts#L442)
+  [`keystatic.config.ts:442`](../../../../../keystatic.config.ts#L442)
 
 - First array-of-objects field with `itemLabel` in this repo (only prior array precedent has none).
-  [`keystatic.config.ts:477`](../../keystatic.config.ts#L477)
+  [`keystatic.config.ts:477`](../../../../../keystatic.config.ts#L477)
 
 - First plain-scalar array field (bare `fields.text`, not wrapped in an object); now requires each item, per review patch.
-  [`keystatic.config.ts:503`](../../keystatic.config.ts#L503)
+  [`keystatic.config.ts:503`](../../../../../keystatic.config.ts#L503)
 
 - Second array-of-objects field; `numero` is text (not integer) to hold mixed formats like `"~1000€"`, with an editor-facing hint added per review patch.
-  [`keystatic.config.ts:513`](../../keystatic.config.ts#L513)
+  [`keystatic.config.ts:513`](../../../../../keystatic.config.ts#L513)
 
 **Pre-populated data**
 
 - Confirm every field is byte-identical to what it replaces, including the 3-item `valores`, 10-item `impactoChecklist`, and 3-item `impactoStats` arrays.
-  [`proyecto-page/index.json`](../../src/content/proyecto-page/index.json)
+  [`proyecto-page/index.json`](../../../../../src/content/proyecto-page/index.json)
 
 **Page rewiring**
 
 - New singleton import feeding all 12 fields below.
-  [`proyecto.astro:9`](../../src/pages/proyecto.astro#L9)
+  [`proyecto.astro:9`](../../../../../src/pages/proyecto.astro#L9)
 
 - Deliberate content-fidelity trade: inline `<strong>` emphasis flattened to plain text, matching every other paragraph field in this repo.
-  [`proyecto.astro:53`](../../src/pages/proyecto.astro#L53)
+  [`proyecto.astro:53`](../../../../../src/pages/proyecto.astro#L53)
 
 - `.map()` over `valores`, rendering however many cards exist instead of 3 hardcoded ones.
-  [`proyecto.astro:77`](../../src/pages/proyecto.astro#L77)
+  [`proyecto.astro:77`](../../../../../src/pages/proyecto.astro#L77)
 
 - `.map()` over `impactoChecklist`, same variable-count principle.
-  [`proyecto.astro:101`](../../src/pages/proyecto.astro#L101)
+  [`proyecto.astro:101`](../../../../../src/pages/proyecto.astro#L101)
 
 - `.map()` over `impactoStats`; confirm images, SEO props, CTA buttons, and the "Nuestros Valores" heading stay hardcoded around it.
-  [`proyecto.astro:107`](../../src/pages/proyecto.astro#L107)
+  [`proyecto.astro:107`](../../../../../src/pages/proyecto.astro#L107)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 2.3)
+
+As the client,
+I want to edit the "Nuestro Proyecto" page's story, values, and impact stats from Keystatic,
+So that I can keep the organization's narrative current without a developer.
+
+**Acceptance Criteria:**
+
+**Given** a `proyectoPage` singleton with fields: `heroTitle`, `heroSubtitle`, `historiaTitle`, `historiaParagraph1`, `historiaParagraph2`, `historiaParagraph3`, `valores` (repeatable array of `{icono, titulo, descripcion}`, currently 3 items), `impactoTitle`, `impactoChecklist` (repeatable array of strings, currently 10 items), `impactoStats` (repeatable array of `{numero, etiqueta}`, currently 3 items), `ctaTitle`, `ctaText`
+**When** I edit any field, or add/remove/reorder an item in `valores`, `impactoChecklist`, or `impactoStats`, and save
+**Then** `src/pages/proyecto.astro` reflects the change, rendering however many items currently exist (not hardcoded to 3 or 10)
+**And** the two inline images (`nosotros1.webp`, `nosotros2.webp`) and the CTA buttons' destinations remain structural (not part of this singleton)
+**And** `pnpm build` succeeds after any change

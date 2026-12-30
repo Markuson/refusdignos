@@ -2,10 +2,11 @@
 title: 'Manage Únete Page Copy via Keystatic'
 type: 'feature'
 created: '2026-09-04'
+ticket: 4
 status: 'done'
 review_loop_iteration: 0
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md']
-baseline_commit: 'd7801ee3ac8afa3b8c0c2ac430753eee879b6062'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-2-context.md']
+baseline_revision: 'd7801ee3ac8afa3b8c0c2ac430753eee879b6062'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -94,32 +95,47 @@ baseline_commit: 'd7801ee3ac8afa3b8c0c2ac430753eee879b6062'
 **Schema (new singleton)**
 
 - Entry point: the new `unetePage` singleton, mirroring the `proyectoPage` pattern immediately above it.
-  [`keystatic.config.ts:563`](../../keystatic.config.ts#L563)
+  [`keystatic.config.ts:563`](../../../../../keystatic.config.ts#L563)
 
 - Content-fidelity trade: price text drops its orange-span emphasis, matching `proyectoPage.historiaParagraph3`'s precedent.
-  [`keystatic.config.ts:591`](../../keystatic.config.ts#L591)
+  [`keystatic.config.ts:591`](../../../../../keystatic.config.ts#L591)
 
 - Plain-scalar array field (bare `fields.text`, not wrapped in an object), reused 4 times in this schema.
-  [`keystatic.config.ts:612`](../../keystatic.config.ts#L612)
+  [`keystatic.config.ts:612`](../../../../../keystatic.config.ts#L612)
 
 - First array-of-objects Q&A shape in this repo, `itemLabel` keyed off `pregunta` instead of `titulo`/`etiqueta`.
-  [`keystatic.config.ts:676`](../../keystatic.config.ts#L676)
+  [`keystatic.config.ts:676`](../../../../../keystatic.config.ts#L676)
 
 **Pre-populated data**
 
 - Confirm every field is byte-identical to what it replaces, including the two documented flattenings.
-  [`unete-page/index.json`](../../src/content/unete-page/index.json)
+  [`unete-page/index.json`](../../../../../src/content/unete-page/index.json)
 
 **Page rewiring**
 
 - New singleton import feeding all 21 fields below.
-  [`unete.astro:8`](../../src/pages/unete.astro#L8)
+  [`unete.astro:8`](../../../../../src/pages/unete.astro#L8)
 
 - Deliberate content-fidelity trade: inline color-span emphasis flattened to plain text.
-  [`unete.astro:61`](../../src/pages/unete.astro#L61)
+  [`unete.astro:61`](../../../../../src/pages/unete.astro#L61)
 
 - `.map()` over `transferInstructionsSteps`; step 2's `<strong>` emphasis is flattened, same trade as above.
-  [`unete.astro:197`](../../src/pages/unete.astro#L197)
+  [`unete.astro:197`](../../../../../src/pages/unete.astro#L197)
 
 - `.map()` over `faqItems`, rendering however many Q&A cards exist instead of 3 hardcoded ones.
-  [`unete.astro:289`](../../src/pages/unete.astro#L289)
+  [`unete.astro:289`](../../../../../src/pages/unete.astro#L289)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 2.4)
+
+As the client,
+I want to edit the "Únete" page's membership, sponsorship, donation, and FAQ copy from Keystatic,
+So that I can adjust pricing, benefits, and FAQs without a developer.
+
+**Acceptance Criteria:**
+
+**Given** an `unetePage` singleton with fields: `heroTitle`, `heroSubtitle`, `introText`, `haztesocioTitle`, `haztesocioSubtitle`, `haztesocioPriceText`, `haztesocioBenefits` (array of strings, currently 4), `transferInstructionsTitle`, `transferInstructionsSteps` (array of strings, currently 3), `patrocinadorTitle`, `patrocinadorText`, `patrocinadorBenefitsTitle`, `patrocinadorBenefits` (array of strings, currently 3), `donacionTitle`, `donacionSubtitle`, `donacionBenefitsTitle`, `donacionBenefits` (array of strings, currently 5), `donacionFooterNote`, `faqItems` (repeatable array of `{pregunta, respuesta}`, currently 3), `finalCtaTitle`, `finalCtaText`
+**When** I edit any field, or add/remove/reorder an item in any of the array fields, and save
+**Then** `src/pages/unete.astro` reflects the change, rendering however many items currently exist
+**And** the membership form's fields, validation, and Web3Forms wiring remain in code (not CMS-editable) - only surrounding copy is
+**And** the bank details shown (via `BankDetails.astro`) continue to read from the `globalSettings` singleton from Story 2.2, not a duplicate value here
+**And** `pnpm build` succeeds after any change

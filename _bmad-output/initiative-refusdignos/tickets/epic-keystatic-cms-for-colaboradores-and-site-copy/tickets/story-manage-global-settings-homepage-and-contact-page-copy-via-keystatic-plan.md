@@ -2,10 +2,11 @@
 title: 'Manage Global Settings, Homepage, and Contact Page Copy via Keystatic'
 type: 'feature'
 created: '2026-09-04'
+ticket: 2
 status: 'done'
 review_loop_iteration: 0
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md']
-baseline_commit: '93704dc4640ad13682033440abd4535ea8a3a57d'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-2-context.md']
+baseline_revision: '93704dc4640ad13682033440abd4535ea8a3a57d'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -96,3 +97,27 @@ The Code Map listed `Footer.astro` and `contacto.astro` as `CONTACT_EMAIL`'s onl
 - **verification-gap:** Re-ran `pnpm build` and `tsc --noEmit` independently (clean); did a full pre/post-migration build diff across every touched page and confirmed byte-identical rendered text (stronger than the implementer's spot-check claim). Flagged that the live Keystatic admin edit-save-rebuild round trip was not exercised by the implementer -- **closed post-review**: manually verified live in `/keystatic` for all 3 singletons (clean load, no console errors, a `bankName` edit correctly wrote through to `global-settings/index.json`, clearing a required field correctly blocked save with a validation message, then both were reverted and the JSON file confirmed restored to its original byte-for-byte content).
 
 All 4 Acceptance Criteria and all 5 I/O & Edge-Case Matrix rows verified. No patches required.
+
+## Story and Acceptance Criteria (v6 epics.md, Story 2.2)
+
+As the client,
+I want to edit site-wide contact/bank/social details and the homepage and contact page copy from Keystatic,
+So that I can update this information without a developer, and without hunting for it across multiple files.
+
+**Context:** contact email, bank details, and social links are currently hardcoded in 3+ places (`src/config/constants.ts`, `src/components/Footer.astro`, `src/components/BankDetails.astro`, `src/pages/contacto.astro`) - this story consolidates them into one `globalSettings` singleton (mirroring `ivocorr`'s pattern) as the single source of truth.
+
+**Acceptance Criteria:**
+
+**Given** a `globalSettings` singleton with fields: `contactEmail`, `instagramUrl`, `facebookUrl`, `tiktokUrl`, `bankAccountHolder`, `bankName`, `bankIban`, `bankBic`
+**When** I edit any of these values in Keystatic and save
+**Then** `Footer.astro`, `contacto.astro`, and `BankDetails.astro` all read the updated value - no field is still hardcoded in `constants.ts` or component files
+
+**Given** a `homePage` singleton with fields: `heroTitle`, `heroSubtitle`, `heroCtaLabel`, `missionTitle`, `missionParagraph1`, `missionParagraph2`, `missionCtaLabel`, `featuredRefugiosTitle`
+**When** I edit these in Keystatic
+**Then** the homepage (`src/pages/index.astro`) reflects the change; the hero/mission images and the refugios carousel remain driven by existing assets/collections, not this singleton
+
+**Given** a `contactoPage` singleton with fields: `heroTitle`, `heroSubtitle`, `infoSectionTitle`, `infoSectionText`
+**When** I edit these in Keystatic
+**Then** `src/pages/contacto.astro` reflects the change
+**And** the contact form's field labels, validation, and Web3Forms wiring remain in code (not CMS-editable) - only surrounding copy is
+**And** `pnpm build` succeeds after any change

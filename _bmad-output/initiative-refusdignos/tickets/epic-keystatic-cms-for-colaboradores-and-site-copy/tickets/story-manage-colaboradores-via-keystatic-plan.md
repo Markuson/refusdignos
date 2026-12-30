@@ -2,10 +2,11 @@
 title: 'Manage Colaboradores via Keystatic'
 type: 'feature'
 created: '2026-09-04'
+ticket: 1
 status: 'done'
 review_loop_iteration: 1
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-2-context.md']
-baseline_commit: '3e7fd84f820d7620a2425cf4dd86c6aa8e802092'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-2-context.md']
+baseline_revision: '3e7fd84f820d7620a2425cf4dd86c6aa8e802092'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -90,51 +91,72 @@ baseline_commit: '3e7fd84f820d7620a2425cf4dd86c6aa8e802092'
 **Collection wiring (entry point)**
 
 - Start here: the new `colaboradores` collection, mirroring `refugios`'s structure with `nombre` as the independent slug field.
-  [`keystatic.config.ts:237`](../../keystatic.config.ts#L237)
+  [`keystatic.config.ts:237`](../../../../../keystatic.config.ts#L237)
 
 - Reuses the hand-built dual-mode field instead of `cloudinaryField`, since logos legitimately mix URLs and uploads.
-  [`keystatic.config.ts:275`](../../keystatic.config.ts#L275)
+  [`keystatic.config.ts:275`](../../../../../keystatic.config.ts#L275)
 
 **Dual-mode logo field design**
 
 - The factory: same `BasicFormField` contract as `cloudinaryField`, but always resolves to one flat string.
-  [`logo-field.tsx:492`](../../src/components/admin/logo-field.tsx#L492)
+  [`logo-field.tsx:492`](../../../../../src/components/admin/logo-field.tsx#L492)
 
 - Mode inference on open: a value already on this project's Cloudinary cloud reopens in upload mode, everything else in URL mode.
-  [`logo-field.tsx:75`](../../src/components/admin/logo-field.tsx#L75)
+  [`logo-field.tsx:75`](../../../../../src/components/admin/logo-field.tsx#L75)
 
 - Upload branch resolves the returned `public_id` to a full delivery URL *before* storing — the key design choice that avoids any schema/consumer change.
-  [`logo-field.tsx:213`](../../src/components/admin/logo-field.tsx#L213)
+  [`logo-field.tsx:213`](../../../../../src/components/admin/logo-field.tsx#L213)
 
 - URL-mode input: trims, and accepts only `http(s)://` or a leading `/` (matches the 13 existing files' two logo shapes) instead of a strict `new URL()` check.
-  [`logo-field.tsx:187`](../../src/components/admin/logo-field.tsx#L187)
+  [`logo-field.tsx:187`](../../../../../src/components/admin/logo-field.tsx#L187)
 
 **Review-driven robustness patches**
 
 - `JSON.parse` on the success path now fails safely instead of hanging the promise (and `isUploading`) forever on a malformed response.
-  [`logo-field.tsx:257`](../../src/components/admin/logo-field.tsx#L257)
+  [`logo-field.tsx:257`](../../../../../src/components/admin/logo-field.tsx#L257)
 
 - Mode toggle disabled mid-upload so a switch can't let a late-arriving XHR overwrite what the editor is now typing.
-  [`logo-field.tsx:333`](../../src/components/admin/logo-field.tsx#L333)
+  [`logo-field.tsx:333`](../../../../../src/components/admin/logo-field.tsx#L333)
 
 - Upload-mode preview now surfaces a load failure instead of silently showing a broken image.
-  [`logo-field.tsx:385`](../../src/components/admin/logo-field.tsx#L385)
+  [`logo-field.tsx:385`](../../../../../src/components/admin/logo-field.tsx#L385)
 
 **Supporting**
 
 - `autoFocus` is honored (was silently dropped in the first pass) by focusing whichever input is currently visible.
-  [`logo-field.tsx:144`](../../src/components/admin/logo-field.tsx#L144)
+  [`logo-field.tsx:144`](../../../../../src/components/admin/logo-field.tsx#L144)
 
 **Categoria classification (post-PR amendment)**
 
 - New explicit classification field, decoupled from the descriptive `tipo` field below it — default "Colaborador".
-  [`keystatic.config.ts:254`](../../keystatic.config.ts#L254)
+  [`keystatic.config.ts:254`](../../../../../keystatic.config.ts#L254)
 
 - Zod mirror of the Keystatic field; missing values default the same way at both layers.
-  [`config.ts:77`](../../src/content/config.ts#L77)
+  [`config.ts:77`](../../../../../src/content/config.ts#L77)
 
 - The fix this amendment exists for: filters now read `categoria` directly instead of substring-matching `tipo`.
-  [`colaboradores.astro:18`](../../src/pages/colaboradores.astro#L18)
+  [`colaboradores.astro:18`](../../../../../src/pages/colaboradores.astro#L18)
 
 - Only the 4 files that actually need a non-default value were touched (e.g. this one).
-  [`mock-patrocinador-1.md:3`](../../src/content/colaboradores/mock-patrocinador-1.md#L3)
+  [`mock-patrocinador-1.md:3`](../../../../../src/content/colaboradores/mock-patrocinador-1.md#L3)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 2.1)
+
+As the client,
+I want to create, edit, and delete collaborator/sponsor entries (nombre, tipo, descripción, logo, url, orden) from the Keystatic panel,
+So that I can keep the sponsors page current without a developer.
+
+**Acceptance Criteria:**
+
+**Given** I am authenticated in Keystatic
+**When** I open the "Colaboradores" collection
+**Then** I see all existing collaborator entries (matching `src/content/colaboradores/*.md`)
+
+**Given** I create, edit, or delete an entry and save
+**Then** the corresponding markdown file in `src/content/colaboradores/` is created/updated/removed via commit
+
+**Given** existing `logo` values are a mix of local `/public/logos/` paths and externally-hosted URLs (company sites/CDNs)
+**When** the `logo` field is exposed in Keystatic
+**Then** it accepts either an external URL (as today) or a new Cloudinary upload via the same `cloudinaryField` pattern - dual-support is intentional here (unlike refugios), since external logos are legitimate and not something to migrate away from
+**And** all existing fields (nombre, tipo, descripcion, url, orden) remain editable with appropriate Keystatic field types matching the existing schema
+**And** `pnpm build` succeeds after any change, and both logo forms render correctly on `/colaboradores` and the homepage sponsors section

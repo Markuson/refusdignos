@@ -1,0 +1,14 @@
+[[epic]]
+id = 1
+slug = "epic-keystatic-cms-for-refugios"
+title = "Keystatic CMS for Refugios"
+description = "Client can independently create, edit, and delete refugio listings, including uploading images to Cloudinary, through a protected admin panel (`/keystatic`), with changes going live automatically via the existing Vercel pipeline."
+covers = ["R1", "R2", "R3", "R4", "R7", "R8", "R9", "R10", "R11"]
+
+[[epic]]
+id = 2
+slug = "epic-keystatic-cms-for-colaboradores-and-site-copy"
+title = "Keystatic CMS for Colaboradores and Site Copy"
+description = "Client can independently manage sponsor/collaborator entries and edit static page copy (proyecto, únete, contacto) through the same admin panel."
+covers = ["R5", "R6"]
+after = [{ epic = 1, needs = "the Keystatic installation, its GitHub App auth, and the Cloudinary field" }]

@@ -2,10 +2,11 @@
 title: 'Migrate Refugio Images to Cloudinary and Enable Upload via Keystatic'
 type: 'feature'
 created: '2026-09-01'
+ticket: 3
 status: 'done'
 review_loop_iteration: 0
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md']
-baseline_commit: '9e9a536612b113b9c28d9ecc0a0f37c8a1bb6534'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-1-context.md']
+baseline_revision: '9e9a536612b113b9c28d9ecc0a0f37c8a1bb6534'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -90,56 +91,83 @@ baseline_commit: '9e9a536612b113b9c28d9ecc0a0f37c8a1bb6534'
 **Custom field (why a hand-built Keystatic field, not a built-in)**
 
 - Entry point: why `fields.custom()` doesn't exist at this version, and the `BasicFormField` shape this constructs instead.
-  [`cloudinary-field.tsx:1`](../../src/components/admin/cloudinary-field.tsx#L1)
+  [`cloudinary-field.tsx:1`](../../../../../src/components/admin/cloudinary-field.tsx#L1)
 
 - Unsigned XHR upload to Cloudinary's REST API, storing only the `public_id` — never a full URL, never a binary in git.
-  [`cloudinary-field.tsx:363`](../../src/components/admin/cloudinary-field.tsx#L363)
+  [`cloudinary-field.tsx:363`](../../../../../src/components/admin/cloudinary-field.tsx#L363)
 
 - `validate()` throws rather than returning a sentinel — matches this project's other Keystatic fields' own convention, verified against live save-blocking behavior.
-  [`cloudinary-field.tsx:403`](../../src/components/admin/cloudinary-field.tsx#L403)
+  [`cloudinary-field.tsx:403`](../../../../../src/components/admin/cloudinary-field.tsx#L403)
 
 - `parse`/`reader.parse` share one `parsePublicId` helper instead of duplicating the same coercion.
-  [`cloudinary-field.tsx:71`](../../src/components/admin/cloudinary-field.tsx#L71)
+  [`cloudinary-field.tsx:71`](../../../../../src/components/admin/cloudinary-field.tsx#L71)
 
 - `keystatic.config.ts` wiring: `imagenes` composed as an array of `{publicId, alt}` with a `min:1` length validation, blocking zero-image saves.
-  [`keystatic.config.ts:184`](../../keystatic.config.ts#L184)
+  [`keystatic.config.ts:184`](../../../../../keystatic.config.ts#L184)
 
 **Schema change (breaking: `src` → `publicId`)**
 
 - `cloudinaryId` Zod refinement rejects a value that looks like a full URL — guards hand-edited frontmatter, not the upload UI (which has no free-text input).
-  [`config.ts:16`](../../src/content/config.ts#L16)
+  [`config.ts:16`](../../../../../src/content/config.ts#L16)
 
 - `imagenes` array now `.min(1)` — an empty array is a schema violation, not just a UI nicety.
-  [`config.ts:43`](../../src/content/config.ts#L43)
+  [`config.ts:43`](../../../../../src/content/config.ts#L43)
 
 **URL construction (one place that knows the Cloudinary URL shape)**
 
 - `buildCloudinaryUrl` — throws if the cloud name env var is missing, rather than silently building a broken URL.
-  [`cloudinary.ts:16`](../../src/lib/cloudinary.ts#L16)
+  [`cloudinary.ts:16`](../../../../../src/lib/cloudinary.ts#L16)
 
 - `buildCloudinarySrcSet` — reuses `buildCloudinaryUrl` per width so responsive `srcset` survives the swap away from `astro:assets`.
-  [`cloudinary.ts:34`](../../src/lib/cloudinary.ts#L34)
+  [`cloudinary.ts:34`](../../../../../src/lib/cloudinary.ts#L34)
 
 **Rendering surfaces (three call sites, same swap)**
 
 - Detail page also builds `lightboxImages` server-side (plain strings), simplifying the old `img.src.src || img.src` Astro-image unwrap.
-  [`[slug].astro:39`](../../src/pages/refugios/%5Bslug%5D.astro#L39)
+  [`[slug].astro:39`](../../../../../src/pages/refugios/[slug].astro#L39)
 
 - Listing page adds an empty-`imagenes` guard before indexing `[0]` — closes a pre-existing crash risk, mirrors the homepage's existing pattern.
-  [`refugios/index.astro:22`](../../src/pages/refugios/index.astro#L22)
+  [`refugios/index.astro:22`](../../../../../src/pages/refugios/index.astro#L22)
 
 - Homepage carousel — same `<Image>` → `<img>` swap, already had the equivalent guard.
-  [`index.astro:116`](../../src/pages/index.astro#L116)
+  [`index.astro:116`](../../../../../src/pages/index.astro#L116)
 
 **Migration (one-off, already run)**
 
 - Entry point: reads each refugio's `imagenes:` block via regex, uploads every local file, rewrites frontmatter to `{publicId, alt}` in place.
-  [`migrate-refugio-images-to-cloudinary.mjs:150`](../../scripts/migrate-refugio-images-to-cloudinary.mjs#L150)
+  [`migrate-refugio-images-to-cloudinary.mjs:150`](../../../../../scripts/migrate-refugio-images-to-cloudinary.mjs#L150)
 
 - Same unsigned upload endpoint/preset as the browser field, via Node's built-in `fetch` — one upload code path in spirit.
-  [`migrate-refugio-images-to-cloudinary.mjs:122`](../../scripts/migrate-refugio-images-to-cloudinary.mjs#L122)
+  [`migrate-refugio-images-to-cloudinary.mjs:122`](../../../../../scripts/migrate-refugio-images-to-cloudinary.mjs#L122)
 
 **Peripherals**
 
 - `.env.example` — documents the two required Cloudinary vars, and clarifies they're needed for local dev too (unlike the Keystatic GitHub App section).
-  [`.env.example:17`](../../.env.example#L17)
+  [`.env.example:17`](../../../../../.env.example#L17)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 1.3)
+
+As the client,
+I want to upload and manage refugio images directly from the Keystatic panel,
+So that I can add photos for new or existing refugios without committing files to the code repository.
+
+**Acceptance Criteria:**
+
+**Given** a Cloudinary account and an unsigned upload preset are configured
+**When** the custom `cloudinaryField` (ported from the `ivocorr` project) is wired into the Keystatic refugios collection schema
+**Then** editors can select an image file in the panel and it uploads directly from the browser to Cloudinary, with only the returned `public_id` stored in the refugio's content file
+
+**Given** all refugios in `src/content/refugios/` currently reference local images via Astro's `image()` helper (18 as of this writing - the count has already grown once since this epic was drafted, so re-verify at implementation time rather than trusting this number)
+**When** the migration is performed
+**Then** every refugio's images are uploaded to Cloudinary once, and each refugio's markdown frontmatter is updated to store the corresponding Cloudinary `public_id`(s) instead of a local file path - none are missed, including any added after this story was written
+
+**Given** the `imagenes` schema in `src/content/config.ts` is updated
+**When** the migration is complete
+**Then** the schema fully replaces the `image()`-based field with a Cloudinary `public_id`-based field (array of `{publicId, alt}`) - no dual-format code path remains
+
+**Given** a refugio's `imagenes` data now holds Cloudinary public_ids
+**When** the refugio detail page (`src/pages/refugios/[slug].astro`), the refugios listing page (`src/pages/refugios/index.astro`), and the homepage featured-refugio section (`src/pages/index.astro`) render that refugio's images
+**Then** each renders a working Cloudinary-hosted image (using an appropriate transform, e.g. responsive width/quality/auto-format) in place of the previous Astro `<Image>` usage, including the lightbox on the detail page
+**And** image alt text continues to be editable and is preserved through the migration
+**And** the original local image files in `src/assets/refugios/` may be removed once migration is verified (or left in place, per developer judgement at implementation time) but are no longer referenced by any refugio content
+**And** `pnpm build` completes successfully afterward with no broken image references

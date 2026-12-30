@@ -1,3 +1,9 @@
+---
+type: sprint-change-proposal
+title: Sprint Change Proposal - 2026-08-31
+created: 2026-08-31
+---
+
 # Sprint Change Proposal — 2026-08-31
 
 ## 1. Issue Summary

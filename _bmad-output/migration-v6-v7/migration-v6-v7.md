@@ -14,10 +14,10 @@ Rama: `chore/bmad-v7`, creada desde `origin/dev` (`feb5c3a`).
 
 | Pregunta | Propuesta | Respuesta |
 |---|---|---|
-| ¿La planificación es `_bmad-output/planning-artifacts` y la implementación `_bmad-output/implementation-artifacts`, y no hay nada en otro sitio? | Sí, más los documentos de producto en `docs/` | Aceptada: el usuario no objetó el plan mostrado y dio paso a la limpieza ("ya no uso cline. solo claude") |
-| ¿Otros repositorios, o historial git propio para la planificación? | No: todo en este repo | Aceptada: el usuario no objetó el plan mostrado y dio paso a la limpieza ("ya no uso cline. solo claude") |
-| ¿Mover `prd.md`, `Project brief.md` y `ui-architecture.md` de `docs/` a la iniciativa? | No: describen todo el producto y los enlazan README, roadmap y otros documentos. La iniciativa los cita como `sources`/`companions` | Aceptada: el usuario no objetó el plan mostrado y dio paso a la limpieza ("ya no uso cline. solo claude") |
-| Historia 2.5 (descartada el 2026-09-04) | Entrada con plan mínimo en estado `dropped`, con el motivo | Aceptada: el usuario no objetó el plan mostrado y dio paso a la limpieza ("ya no uso cline. solo claude") |
+| ¿La planificación es `_bmad-output/planning-artifacts` y la implementación `_bmad-output/implementation-artifacts`, y no hay nada en otro sitio? | Sí, más los documentos de producto en `docs/` | Aceptada; plan aprobado por el usuario el 2026-12-30 |
+| ¿Otros repositorios, o historial git propio para la planificación? | No: todo en este repo | Aceptada; plan aprobado por el usuario el 2026-12-30 |
+| ¿Mover `prd.md`, `Project brief.md` y `ui-architecture.md` de `docs/` a la iniciativa? | No: describen todo el producto y los enlazan README, roadmap y otros documentos. La iniciativa los cita como `sources`/`companions` | Aceptada; plan aprobado por el usuario el 2026-12-30 |
+| Historia 2.5 (descartada el 2026-09-04) | Entrada con plan mínimo en estado `dropped`, con el motivo | Aceptada; plan aprobado por el usuario el 2026-12-30 |
 
 No hay historias en curso, en revisión ni sin empezar, así que no se pliega ningún registro.
 

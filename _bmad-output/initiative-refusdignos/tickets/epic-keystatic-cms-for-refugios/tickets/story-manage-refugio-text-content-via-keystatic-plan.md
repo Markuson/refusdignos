@@ -2,10 +2,11 @@
 title: 'Manage Refugio Text Content via Keystatic'
 type: 'feature'
 created: '2026-09-01'
+ticket: 2
 status: 'done'
 review_loop_iteration: 0
-context: ['{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md']
-baseline_commit: '5302f290ff3d535b44abf1142cf4b5ba5a77e511'
+context: ['{project-root}/_bmad-output/initiative-refusdignos/archive-v6/epic-1-context.md']
+baseline_revision: '5302f290ff3d535b44abf1142cf4b5ba5a77e511'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -74,36 +75,63 @@ baseline_commit: '5302f290ff3d535b44abf1142cf4b5ba5a77e511'
 **Data safety (why nothing gets silently deleted on save)**
 
 - Entry point: why `imagenes`/`localizacion`/`ogImage`/`fechaPublicacion` are `fields.ignored()` instead of omitted — Keystatic drops any undeclared frontmatter key on save.
-  [`keystatic.config.ts:109`](../../keystatic.config.ts#L109)
+  [`keystatic.config.ts:109`](../../../../../keystatic.config.ts#L109)
 
 - `fechaPublicacion` specifically — an undeclared key found only in `es-plans.md`, caught by review, would have been silently deleted without this.
-  [`keystatic.config.ts:175`](../../keystatic.config.ts#L175)
+  [`keystatic.config.ts:175`](../../../../../keystatic.config.ts#L175)
 
 **Collection wiring (identity and file format)**
 
 - `slugField: 'title'` paired with `format.contentField: 'content'` — why both are required for `.md` output with filenames independent of the display title.
-  [`keystatic.config.ts:140`](../../keystatic.config.ts#L140)
+  [`keystatic.config.ts:140`](../../../../../keystatic.config.ts#L140)
 
 - `fields.slug()` for `title` — must be this field kind, not plain text, or Keystatic throws at runtime.
-  [`keystatic.config.ts:144`](../../keystatic.config.ts#L144)
+  [`keystatic.config.ts:144`](../../../../../keystatic.config.ts#L144)
 
 - The unused Markdoc content field, kept for the `.md` extension only, deliberately declared last so it doesn't dominate the form.
-  [`keystatic.config.ts:181`](../../keystatic.config.ts#L181)
+  [`keystatic.config.ts:181`](../../../../../keystatic.config.ts#L181)
 
 **Field mapping (the 9 editable fields)**
 
 - `brindadoA` as multiline — holds paragraph text with inline markdown, not a short label.
-  [`keystatic.config.ts:168`](../../keystatic.config.ts#L168)
+  [`keystatic.config.ts:168`](../../../../../keystatic.config.ts#L168)
 
 - The remaining required/optional text fields, mapped key-for-key against the Zod schema.
-  [`keystatic.config.ts:152`](../../keystatic.config.ts#L152)
+  [`keystatic.config.ts:152`](../../../../../keystatic.config.ts#L152)
 
 **Editor guidance**
 
 - Warning on the title field: a newly created refugio needs a developer to add photos before it will build, since images stay out of scope until Story 1.3.
-  [`keystatic.config.ts:147`](../../keystatic.config.ts#L147)
+  [`keystatic.config.ts:147`](../../../../../keystatic.config.ts#L147)
 
 **Peripherals**
 
 - Import list for the new `collection`/`fields` helpers.
-  [`keystatic.config.ts:4`](../../keystatic.config.ts#L4)
+  [`keystatic.config.ts:4`](../../../../../keystatic.config.ts#L4)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 1.2)
+
+As the client,
+I want to create, edit, and delete refugio entries (title, ubicación, altitud, capacidad, descripciones, brindadoA, SEO fields) from the Keystatic panel,
+So that I can keep refugio information up to date without asking a developer.
+
+**Acceptance Criteria:**
+
+**Given** I am authenticated in the Keystatic admin panel
+**When** I open the "Refugios" collection
+**Then** I see a list of all existing refugio entries (18 as of this writing - re-check the count in `src/content/refugios/` at implementation time, since it may grow further before Story 1.3 lands)
+
+**Given** I create a new refugio entry with all required fields filled in
+**When** I save/publish it in Keystatic
+**Then** a new markdown file is created in `src/content/refugios/` (in production, via a commit through the GitHub App) matching the existing schema shape
+
+**Given** I edit an existing refugio's text fields
+**When** I save the change
+**Then** the corresponding markdown file is updated (committed) with the new values, and the Astro build reads the updated content on the next deploy
+
+**Given** I delete a refugio entry in Keystatic
+**When** I confirm the deletion
+**Then** the corresponding markdown file is removed from the repository
+**And** all fields from the existing Zod schema (title, ubicacion, altitud, capacidad, descripcionCorta, descripcionLarga, brindadoA, seoTitle, seoDescription) are editable through Keystatic fields of an appropriate type (text, rich text/markdown for descripcionLarga, etc.), matching the existing validation constraints where practical
+**And** after any create/edit/delete via Keystatic, `pnpm build` (or the Vercel build) completes successfully with no schema validation errors
+**And** a commit made via Keystatic triggers a normal Vercel deployment, and the change is visible on the live site once that deployment completes - no manual deploy step

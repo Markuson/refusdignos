@@ -2,10 +2,11 @@
 title: 'Protected Keystatic Admin Access'
 type: 'feature'
 created: '2026-09-01'
+ticket: 1
 status: 'done'
 review_loop_iteration: 1
 context: []
-baseline_commit: '04ff6f9ea7a6602ceb76aad5f88532e4b15ce485'
+baseline_revision: '04ff6f9ea7a6602ceb76aad5f88532e4b15ce485'
 ---
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
@@ -119,51 +120,78 @@ Production GitHub-mode auth (both the collaborator-permission success path and t
 **Access control (the core of this story, and where the two review loops landed)**
 
 - Entry point: the whole storage-branching decision, and why there's no allowlist field.
-  [`keystatic.config.ts:6`](../../keystatic.config.ts#L6)
+  [`keystatic.config.ts:6`](../../../../../keystatic.config.ts#L6)
 
 - Confirms the env-var source choice matches Keystatic's own handler exactly, after getting it backwards once mid-review.
-  [`keystatic.config.ts:20`](../../keystatic.config.ts#L20)
+  [`keystatic.config.ts:20`](../../../../../keystatic.config.ts#L20)
 
 - The fail-fast guard itself -- missing vars, then the `KEYSTATIC_SECRET` length floor.
-  [`keystatic.config.ts:61`](../../keystatic.config.ts#L61)
+  [`keystatic.config.ts:61`](../../../../../keystatic.config.ts#L61)
 
 - Repo string validation, including the character-class check added after edge-case review.
-  [`keystatic.config.ts:48`](../../keystatic.config.ts#L48)
+  [`keystatic.config.ts:48`](../../../../../keystatic.config.ts#L48)
 
 **Integration wiring**
 
 - Where Keystatic and its React UI actually mount onto the site.
-  [`astro.config.mjs:13`](../../astro.config.mjs#L13)
+  [`astro.config.mjs:13`](../../../../../astro.config.mjs#L13)
 
 - Env var typing for the one client-visible Keystatic var.
-  [`src/env.d.ts:4`](../../src/env.d.ts#L4)
+  [`src/env.d.ts:4`](../../../../../src/env.d.ts#L4)
 
 **Crawlability**
 
 - Keeps the admin shell out of search results now that any GitHub user can technically reach it.
-  [`robots.txt:4`](../../public/robots.txt#L4)
+  [`robots.txt:4`](../../../../../public/robots.txt#L4)
 
 **Documentation (the operational contract for whoever sets this up)**
 
 - Full setup guide -- read the "Access model" section first, it's the part that changed most.
-  [`KEYSTATIC_GITHUB_APP_SETUP.md:7`](../../docs/KEYSTATIC_GITHUB_APP_SETUP.md#L7)
+  [`KEYSTATIC_GITHUB_APP_SETUP.md:7`](../../../../../docs/KEYSTATIC_GITHUB_APP_SETUP.md#L7)
 
 - Env var placeholders and the corrected local-testing note (astro preview doesn't work here).
-  [`.env.example:5`](../../.env.example#L5)
+  [`.env.example:5`](../../../../../.env.example#L5)
 
 **Peripherals**
 
 - New dependencies (Keystatic, React, their types).
-  [`package.json:17`](../../package.json#L17)
+  [`package.json:17`](../../../../../package.json#L17)
 
 - Corrected the same stale `allowedUsers` claim in the pre-existing architecture doc.
-  [`ui-architecture.md:643`](../../docs/ui-architecture.md#L643)
+  [`ui-architecture.md:643`](../../../../../docs/ui-architecture.md#L643)
 
 - Same correction, Spanish project brief (3 spots).
-  [`Project brief.md:109`](../../docs/Project%20brief.md#L109)
+  [`Project brief.md:109`](../../../../../docs/Project%20brief.md#L109)
 
 - Same correction, one line in the roadmap.
-  [`development-roadmap.md:1357`](../../docs/development-roadmap.md#L1357)
+  [`development-roadmap.md:1357`](../../../../../docs/development-roadmap.md#L1357)
 
 - Same correction in the epic backlog and its cached context, so future stories in this epic don't inherit the wrong claim.
-  [`epics.md:91`](../../_bmad-output/planning-artifacts/epics.md#L91)
+  [`epics.md:91`](../../../archive-v6/epics.md#L91)
+
+## Story and Acceptance Criteria (v6 epics.md, Story 1.1)
+
+As a site administrator (Marc or the client),
+I want to log into a protected `/keystatic` admin panel using my GitHub account,
+So that only authorized people can access content management tools.
+
+**Acceptance Criteria:**
+
+**Given** the Astro project is running in development mode
+**When** I navigate to `/keystatic`
+**Then** Keystatic loads in local storage mode, reading/writing content files directly on disk, with no GitHub authentication required
+
+**Given** the site is deployed to production on Vercel
+**When** an unauthenticated visitor navigates to `/keystatic`
+**Then** they are prompted to authenticate via the GitHub App before seeing any admin UI
+
+**Given** a GitHub account with write/collaborator access to the repository authenticates via the GitHub App
+**When** that user completes OAuth
+**Then** they gain access to the Keystatic admin panel and can save changes
+
+**Given** a GitHub account WITHOUT write/collaborator access to the repository authenticates via the GitHub App
+**When** that user attempts to save a change
+**Then** GitHub's own API rejects the write (self-hosted Keystatic has no `allowedUsers`-style allowlist field at any published version - confirmed during Story 1.1 implementation review; the real access boundary is GitHub's native repo-collaborator permission, since Keystatic writes using the authenticated user's own OAuth token). The admin UI shell itself may still be reachable by any authenticated GitHub user - only the save/write action is blocked.
+**And** the public site's existing routes continue to build and deploy exactly as before - the admin route is additive, not a modification of existing pages
+**And** required env vars (`PUBLIC_KEYSTATIC_GITHUB_REPO`, plus whatever the GitHub App setup needs) are documented in `.env.example`
+**And** (NFR4) a post-integration Lighthouse run on the public routes (home, refugios listing, refugio detail) matches or exceeds the existing MVP scores - the admin route's dependencies (React, Keystatic) must not leak into the public site's JS bundle
