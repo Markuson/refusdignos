@@ -1,7 +1,7 @@
 ---
 type: migration
 title: Migración de BMad v6.11 a v7.3 - refusdignos
-status: draft
+status: done
 created: 2026-12-30
 ---
 
@@ -96,4 +96,20 @@ Iniciativa:
 
 ## Verificación
 
-Pendiente.
+Comprobado el 2026-12-30:
+
+- [x] Todos los archivos de v6 están en la iniciativa o en su `archive-v6/`; los archivados son idénticos a la copia. `docs/` se queda en su sitio (ver arriba).
+- [x] La propuesta de cambio está en su carpeta. Hay una sola versión de cada documento. `backlog/` y `archive/` existen.
+- [x] `tickets.py status` termina en 0: 9 historias (8 `done`, 1 `dropped`), igual que `sprint-status.yaml`.
+- [x] Una entrada y un plan por historia; ningún archivo de historia suelto.
+- [x] Los criterios de las 9 historias coinciden literalmente con `epics.md`.
+- [x] El historial de los 8 registros está completo; solo cambian rutas y frontmatter.
+- [x] Épicas en `done`, como en v6. La iniciativa queda en `in-progress` para que la cierre el usuario.
+- [x] Los 8 `baseline_revision` existen en git. No había retrospectivas.
+- [x] R1-R11 tienen épica e historia.
+- [x] No hay carpetas de specs previas a v7 (no aplica).
+- [x] Todos los enlaces relativos y rutas vivas llegan a un archivo. En `deferred-work.md` se actualizaron las rutas `source_spec`.
+- [x] Ningún código, script ni CI lee las rutas movidas.
+- [x] `active_initiative` y `output_folder` resuelven bien. Ningún otro módulo tiene rutas afectadas.
+- [x] Todo en un solo repo; ningún commit incluye las copias de seguridad.
+- [x] La copia `.v6-v7-migration-backup-20261230-2141/` contiene los originales. `bmad setup` creó otra de `_bmad/` en `.v6-v7-migration-backup-20261230-2145/`.
