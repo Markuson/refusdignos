@@ -39,7 +39,7 @@ async function checkLighthouse() {
   try {
     await execAsync('lighthouse --version');
     return true;
-  } catch (error) {
+  } catch {
     console.error('❌ Lighthouse CLI not found');
     console.log('Install with: npm install -g lighthouse');
     process.exit(1);

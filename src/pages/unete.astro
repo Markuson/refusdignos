@@ -384,7 +384,7 @@ import unetePage from '../content/unete-page/index.json';
             const data = await response.json();
             showError(data.error || 'Hubo un problema al enviar la solicitud.');
           }
-        } catch (error) {
+        } catch {
           showError('Error de conexión. Por favor, verifica tu conexión a internet.');
         } finally {
           submitBtn.disabled = false;

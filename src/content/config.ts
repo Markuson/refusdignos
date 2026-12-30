@@ -67,7 +67,7 @@ const refugiosCollection = defineCollection({
 
 const colaboradoresCollection = defineCollection({
   type: 'content',
-  schema: ({ image }) => z.object({
+  schema: z.object({
     nombre: z.string(),
     // Drives the Patrocinadores/Colaboradores split on `/colaboradores`.
     // Separate from `tipo` below: `categoria` is the fixed classification,

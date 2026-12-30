@@ -87,7 +87,7 @@ async function loadDotEnv() {
 // every other byte of the file untouched.
 // ---------------------------------------------------------------------------
 
-const IMAGENES_BLOCK_RE = /^imagenes:\n((?:  - src: .*\n(?:    alt: .*\n))+)/m;
+const IMAGENES_BLOCK_RE = /^imagenes:\n((?: {2}- src: .*\n(?: {4}alt: .*\n))+)/m;
 // Deliberately no `$`/`m` anchors on either line: with the `m` flag, `$`
 // asserts before a `\n` OR at end-of-string -- but the position right after
 // this entry's own trailing `\n` is the *start* of the next entry's `  - src`
@@ -95,7 +95,7 @@ const IMAGENES_BLOCK_RE = /^imagenes:\n((?:  - src: .*\n(?:    alt: .*\n))+)/m;
 // ever matches the final entry in a multi-image block. Matching the two
 // lines by content alone (no `$`) lets `g` advance correctly through every
 // entry.
-const IMAGE_ENTRY_RE = /  - src: (.*)\n {4}alt: (.*)\n/g;
+const IMAGE_ENTRY_RE = / {2}- src: (.*)\n {4}alt: (.*)\n/g;
 
 function parseImagenesBlock(blockBody) {
   const entries = [];
