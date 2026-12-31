@@ -2,6 +2,8 @@
 // Component: BankDetails.astro
 // Description: Reusable bank details card with copy-to-clipboard functionality
 
+import Check from '../assets/icons/Check.svg';
+import Copy from '../assets/icons/Copy.svg';
 import globalSettings from '../content/global-settings/index.json';
 
 interface Props {
@@ -11,90 +13,145 @@ interface Props {
 const { concepto } = Astro.props;
 ---
 
-<div class="bank-details bg-white rounded-lg shadow-md p-6 border-2 border-forest-green/20">
-  <h4 class="text-lg font-semibold text-forest-green mb-4 flex items-center gap-2">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-    </svg>
-    Datos Bancarios
-  </h4>
+<div class="card" data-bank-details>
+  <h4>Datos Bancarios</h4>
 
-  <div class="space-y-3 text-forest-green/90">
-    <div class="flex flex-col sm:flex-row sm:justify-between">
-      <span class="font-medium text-forest-green">Titular:</span>
-      <span>{globalSettings.bankAccountHolder}</span>
+  <dl>
+    <div class="row">
+      <dt>Titular:</dt>
+      <dd>{globalSettings.bankAccountHolder}</dd>
     </div>
-
-    <div class="flex flex-col sm:flex-row sm:justify-between">
-      <span class="font-medium text-forest-green">Banco:</span>
-      <span>{globalSettings.bankName}</span>
+    <div class="row">
+      <dt>Banco:</dt>
+      <dd>{globalSettings.bankName}</dd>
     </div>
-
-    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-      <span class="font-medium text-forest-green">IBAN:</span>
-      <div class="flex items-center gap-2">
-        <code id="iban-code" class="bg-tan/30 px-2 py-1 rounded text-sm font-mono">{globalSettings.bankIban}</code>
-        <button
-          id="copy-iban-btn"
-          class="p-2 rounded hover:bg-forest-green/10 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-green"
-          aria-label="Copiar IBAN"
-          title="Copiar IBAN"
-        >
-          <svg id="copy-icon" class="w-5 h-5 text-forest-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          <svg id="check-icon" class="w-5 h-5 text-green-600 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-          </svg>
+    <div class="row">
+      <dt>IBAN:</dt>
+      <dd class="iban">
+        <span data-iban>{globalSettings.bankIban}</span>
+        <button type="button" data-copy-iban aria-label="Copiar IBAN" title="Copiar IBAN">
+          <Copy data-copy-icon aria-hidden="true" />
+          <Check data-check-icon class="hidden" aria-hidden="true" />
         </button>
-      </div>
+        <span class="sr-only" role="status" data-copy-status></span>
+      </dd>
     </div>
-
-    <div class="flex flex-col sm:flex-row sm:justify-between">
-      <span class="font-medium text-forest-green">BIC/SWIFT:</span>
-      <span class="font-mono">{globalSettings.bankBic}</span>
+    <div class="row">
+      <dt>BIC/SWIFT:</dt>
+      <dd>{globalSettings.bankBic}</dd>
     </div>
-
-    {concepto && (
-      <div class="mt-4 pt-4 border-t border-forest-green/10">
-        <p class="text-sm">
-          <span class="font-medium text-forest-green">Concepto:</span> {concepto}
-        </p>
-      </div>
-    )}
-  </div>
+    {
+      concepto && (
+        <div class="row">
+          <dt>Concepto:</dt>
+          <dd>{concepto}</dd>
+        </div>
+      )
+    }
+  </dl>
 </div>
 
-<script>
-  function initCopyButton() {
-    const copyBtn = document.getElementById('copy-iban-btn');
-    const ibanCode = document.getElementById('iban-code');
-    const copyIcon = document.getElementById('copy-icon');
-    const checkIcon = document.getElementById('check-icon');
+<style>
+  h4 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 1.6;
+  }
 
-    if (copyBtn && ibanCode && copyIcon && checkIcon) {
-      copyBtn.addEventListener('click', async () => {
-        const iban = ibanCode.textContent?.replace(/\s/g, '') || '';
+  dl {
+    font-size: 16px;
+  }
 
-        try {
-          await navigator.clipboard.writeText(iban);
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid #284c3e2e;
+  }
 
-          // Show success state
-          copyIcon.classList.add('hidden');
-          checkIcon.classList.remove('hidden');
+  dt {
+    font-weight: 500;
+  }
 
-          // Reset after 2 seconds
-          setTimeout(() => {
-            copyIcon.classList.remove('hidden');
-            checkIcon.classList.add('hidden');
-          }, 2000);
-        } catch (err) {
-          console.error('Failed to copy IBAN:', err);
-        }
-      });
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .iban {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* The negative margin keeps this row as high as the others. */
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -3px 0;
+    border: 1px solid #284c3ea6;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--color-card-secondary);
+  }
+
+  button :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (min-width: 768px) {
+    dl {
+      font-size: 17px;
     }
+
+    .row {
+      gap: 20px;
+    }
+  }
+</style>
+
+<script>
+  function initCopyButton(card: HTMLElement) {
+    const copyBtn = card.querySelector('[data-copy-iban]');
+    const ibanText = card.querySelector('[data-iban]');
+    const copyIcon = card.querySelector('[data-copy-icon]');
+    const checkIcon = card.querySelector('[data-check-icon]');
+    const status = card.querySelector('[data-copy-status]');
+    let resetTimer: number | undefined;
+
+    if (!copyBtn || !ibanText || !copyIcon || !checkIcon || !status) return;
+
+    function showCopied(copied: boolean) {
+      copyIcon?.classList.toggle('hidden', copied);
+      checkIcon?.classList.toggle('hidden', !copied);
+      if (status) status.textContent = copied ? 'IBAN copiado' : '';
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const iban = ibanText.textContent?.replace(/\s/g, '') || '';
+
+      try {
+        await navigator.clipboard.writeText(iban);
+        showCopied(true);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => showCopied(false), 2000);
+      } catch (err) {
+        console.error('Failed to copy IBAN:', err);
+      }
+    });
   }
 
   // Initialize on page load and after Astro view transitions
-  document.addEventListener('astro:page-load', initCopyButton);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-bank-details]').forEach(initCopyButton);
+  });
 </script>

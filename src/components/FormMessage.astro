@@ -1,0 +1,57 @@
+---
+// Component: FormMessage.astro
+// Description: Success or error message of a form. It starts hidden: the form
+// script toggles `hidden` on the element with the given id.
+
+interface Props {
+  id: string;
+  type: 'success' | 'error';
+  title: string;
+  /** Id of the text, when the form script replaces it. */
+  textId?: string;
+}
+
+const { id, type, title, textId } = Astro.props;
+---
+
+<!-- The live region is always rendered, so showing the message announces it. -->
+<div role={type === 'success' ? 'status' : 'alert'}>
+  <div id={id} class:list={['message', type, 'hidden']}>
+    <h3>{title}</h3>
+    <p id={textId}><slot /></p>
+  </div>
+</div>
+
+<style>
+  /* No `display` here: it would beat the `hidden` utility. */
+  .message {
+    /* Keeps the message clear of the fixed header when the form scrolls to it. */
+    scroll-margin-top: 20px;
+    margin-bottom: 24px;
+    padding: 18px 22px 20px;
+    border: 2px solid var(--message-color);
+    background: var(--color-background-light);
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+
+  .success {
+    --message-color: var(--color-lime-green);
+  }
+
+  .error {
+    --message-color: var(--color-terracotta);
+  }
+
+  h3 {
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+</style>

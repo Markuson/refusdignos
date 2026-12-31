@@ -4,6 +4,9 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BankDetails from '../components/BankDetails.astro';
+import FormMessage from '../components/FormMessage.astro';
+import Section from '../components/Section.astro';
+import Check from '../assets/icons/Check.svg';
 import { WEB3FORMS_ACCESS_KEY } from '../config/constants';
 import unetePage from '../content/unete-page/index.json';
 ---
@@ -13,312 +16,388 @@ import unetePage from '../content/unete-page/index.json';
   description="Apoya nuestra misión de rehabilitar refugios libres. Hazte socio por solo 20€ al año o realiza una donación puntual."
 >
   <!-- Hero Section -->
-  <section class="bg-background-light text-forest-green" style="padding-top: 120px; padding-bottom: 80px;">
-    <div class="container mx-auto px-4 text-center">
-      <div class="max-w-3xl mx-auto">
-        <h1 class="heading-1 mb-4 fade-in-up">{unetePage.heroTitle}</h1>
-        <p class="text-xl md:text-2xl fade-in-up">
-          {unetePage.heroSubtitle}
-        </p>
-      </div>
-    </div>
-  </section>
+  <Section tone="tan">
+    <h1 class="heading-1 fade-in-up">{unetePage.heroTitle}</h1>
+    <p class="intro fade-in-up">{unetePage.heroSubtitle}</p>
+  </Section>
 
   <!-- Introduction Section -->
-  <section class="py-12 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-lg text-forest-green/90">
-          {unetePage.introText}
-        </p>
-      </div>
-    </div>
-  </section>
+  <Section tone="paper" ridge={1}>
+    <p class="text presentation">{unetePage.introText}</p>
+  </Section>
 
   <!-- Hazte Socio Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="heading-2 text-forest-green mb-4">
-            {unetePage.haztesocioTitle}
-          </h2>
-          <p class="text-lg text-forest-green/90 max-w-2xl mx-auto">
-            {unetePage.haztesocioSubtitle}
-          </p>
-        </div>
+  <Section tone="paper">
+    <h2 class="heading-2">{unetePage.haztesocioTitle}</h2>
+    <p class="text">{unetePage.haztesocioSubtitle}</p>
 
-        <!-- Paso 1: Completa el formulario -->
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-8 h-8 rounded-full bg-forest-green text-white flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
-          <h3 class="text-xl font-bold text-forest-green">Completa el formulario</h3>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-start mb-12">
-          <!-- Benefits Card -->
-          <div class="bg-white rounded-lg shadow-md p-6">
-            <div class="text-center mb-4">
-              <div class="text-2xl md:text-3xl font-bold text-forest-green">{unetePage.haztesocioPriceText}</div>
-            </div>
-
-            <ul class="space-y-3 text-forest-green/90">
-              {unetePage.haztesocioBenefits.map((benefit) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-meadow-green mt-1">✓</span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Membership Form -->
-          <div>
-            <!-- Success Message -->
-            <div id="membership-success" class="hidden bg-lime-green/10 border-2 border-lime-green text-forest-green p-4 rounded-lg mb-4">
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-lime-green mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <div>
-                  <h3 class="font-bold mb-1">¡Solicitud enviada!</h3>
-                  <p class="text-sm">Ahora realiza la transferencia (Paso 2) y te añadiremos al grupo de WhatsApp lo antes posible.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Error Message -->
-            <div id="membership-error" class="hidden bg-sunrise-orange/10 border-2 border-sunrise-orange text-forest-green p-4 rounded-lg mb-4">
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-sunrise-orange mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <div>
-                  <h3 class="font-bold mb-1">Error al enviar la solicitud</h3>
-                  <p class="text-sm" id="membership-error-text">Hubo un problema. Por favor, inténtalo de nuevo o contáctanos por email.</p>
-                </div>
-              </div>
-            </div>
-
-            <form id="membership-form" class="bg-white rounded-lg shadow-md p-6 space-y-4" method="POST" action="https://api.web3forms.com/submit">
-              <!-- Web3Forms Configuration -->
-              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-              <input type="hidden" name="subject" value="Alta de socio" />
-              <input type="hidden" name="from_name" value="RefugiosLibresDignos Website" />
-
-              <!-- Nombre completo -->
-              <div>
-                <label for="nombre" class="block text-sm font-semibold text-forest-green mb-2">
-                  Nombre completo <span class="text-sunrise-orange">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="nombre"
-                  name="nombre"
-                  required
-                  class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                  placeholder="Tu nombre y apellidos"
-                />
-              </div>
-
-              <!-- Email -->
-              <div>
-                <label for="membership-email" class="block text-sm font-semibold text-forest-green mb-2">
-                  Email <span class="text-sunrise-orange">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="membership-email"
-                  name="email"
-                  required
-                  class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                  placeholder="tu@email.com"
-                />
-              </div>
-
-              <!-- Localidad -->
-              <div>
-                <label for="localidad" class="block text-sm font-semibold text-forest-green mb-2">
-                  Localidad <span class="text-sunrise-orange">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="localidad"
-                  name="localidad"
-                  required
-                  class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                  placeholder="Tu ciudad o pueblo"
-                />
-              </div>
-
-              <!-- Teléfono -->
-              <div>
-                <label for="telefono" class="block text-sm font-semibold text-forest-green mb-2">
-                  Teléfono <span class="text-sunrise-orange">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="telefono"
-                  name="telefono"
-                  required
-                  class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                  placeholder="612 345 678"
-                />
-                <p class="text-xs text-forest-green/60 mt-1">Para añadirte al grupo de WhatsApp</p>
-              </div>
-
-              <!-- Honeypot Field -->
-              <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
-
-              <!-- Submit Button -->
-              <button type="submit" id="membership-submit-btn" class="btn btn-primary w-full">
-                <span id="membership-btn-text">Enviar Solicitud de Alta</span>
-                <span id="membership-btn-loading" class="hidden">Enviando...</span>
-              </button>
-
-              <p class="text-sm text-forest-green/70">
-                * Campos requeridos. Al enviar este formulario aceptas nuestra <a href="/legal/privacidad" class="text-sunrise-orange hover:underline">Política de Privacidad</a>.
-              </p>
-            </form>
-          </div>
-        </div>
-
-        <!-- Paso 2: Realiza la transferencia -->
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-8 h-8 rounded-full bg-forest-green text-white flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
-          <h3 class="text-xl font-bold text-forest-green">Realiza la transferencia</h3>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-start">
-          <BankDetails concepto="Nombre y apellidos" />
-
-          <div class="bg-tan/30 rounded-lg p-4">
-            <h4 class="font-semibold text-forest-green mb-2">{unetePage.transferInstructionsTitle}</h4>
-            <ol class="list-decimal list-inside space-y-2 text-forest-green/90 text-sm">
-              {unetePage.transferInstructionsSteps.map((step) => (
-                <li>{step}</li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Patrocinador Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="heading-2 text-forest-green mb-4">
-            {unetePage.patrocinadorTitle}
-          </h2>
-          <p class="text-lg text-forest-green/90">
-            {unetePage.patrocinadorText}
-          </p>
-        </div>
-
-        <div class="bg-white rounded-lg shadow-md p-6 max-w-2xl mx-auto mb-8">
-          <h3 class="text-lg font-semibold text-forest-green mb-4 text-center">{unetePage.patrocinadorBenefitsTitle}</h3>
-          <ul class="space-y-3 text-forest-green/90">
-            {unetePage.patrocinadorBenefits.map((benefit) => (
-              <li class="flex items-start gap-2">
-                <span class="text-meadow-green mt-1">✓</span>
+    <!-- Paso 1: Completa el formulario -->
+    <h3 class="step"><span class="step-number">1</span> Completa el formulario</h3>
+    <div class="columns">
+      <div class="card">
+        <p class="price">{unetePage.haztesocioPriceText}</p>
+        <ul class="check-list benefits">
+          {
+            unetePage.haztesocioBenefits.map((benefit) => (
+              <li>
+                <Check aria-hidden="true" />
                 <span>{benefit}</span>
               </li>
-            ))}
-          </ul>
-        </div>
+            ))
+          }
+        </ul>
+      </div>
 
-        <div class="text-center">
-          <a href="/contacto" class="btn btn-primary">
-            Contáctanos
-          </a>
-        </div>
+      <div>
+        <FormMessage id="membership-success" type="success" title="¡Solicitud enviada!">
+          Ahora realiza la transferencia (Paso 2) y te añadiremos al grupo de WhatsApp lo antes
+          posible.
+        </FormMessage>
+        <FormMessage
+          id="membership-error"
+          type="error"
+          title="Error al enviar la solicitud"
+          textId="membership-error-text"
+        >
+          Hubo un problema. Por favor, inténtalo de nuevo o contáctanos por email.
+        </FormMessage>
+
+        <form
+          id="membership-form"
+          class="card"
+          method="POST"
+          action="https://api.web3forms.com/submit"
+        >
+          <!-- Web3Forms Configuration -->
+          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+          <input type="hidden" name="subject" value="Alta de socio" />
+          <input type="hidden" name="from_name" value="RefugiosLibresDignos Website" />
+
+          <div class="field">
+            <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              placeholder="Tu nombre y apellidos"
+            />
+          </div>
+
+          <div class="field">
+            <label for="membership-email">Email <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="membership-email"
+              name="email"
+              required
+              placeholder="tu@email.com"
+            />
+          </div>
+
+          <div class="field">
+            <label for="localidad">Localidad <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="localidad"
+              name="localidad"
+              required
+              placeholder="Tu ciudad o pueblo"
+            />
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono <span aria-hidden="true">*</span></label>
+            <input type="tel" id="telefono" name="telefono" required placeholder="612 345 678" />
+            <p class="form-note">Para añadirte al grupo de WhatsApp</p>
+          </div>
+
+          <!-- Honeypot Field -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+          <button type="submit" id="membership-submit-btn" class="btn btn-secondary form-submit">
+            <span id="membership-btn-text">Enviar Solicitud de Alta</span>
+            <span id="membership-btn-loading" class="hidden">Enviando...</span>
+          </button>
+
+          <p class="form-note">
+            * Campos requeridos. Al enviar este formulario aceptas nuestra <a
+              href="/legal/privacidad"
+              class="underline underline-offset-3">Política de Privacidad</a
+            >.
+          </p>
+        </form>
       </div>
     </div>
-  </section>
+
+    <!-- Paso 2: Realiza la transferencia -->
+    <h3 class="step"><span class="step-number">2</span> Realiza la transferencia</h3>
+    <div class="columns">
+      <BankDetails concepto="Nombre y apellidos" />
+
+      <div class="card card-secondary">
+        <h4>{unetePage.transferInstructionsTitle}</h4>
+        <ol class="instructions">
+          {unetePage.transferInstructionsSteps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Patrocinador Section -->
+  <Section tone="tan" ridge={2}>
+    <h2 class="heading-2">{unetePage.patrocinadorTitle}</h2>
+    <p class="text">{unetePage.patrocinadorText}</p>
+    <div class="card sponsorship">
+      <h3 class="card-title">{unetePage.patrocinadorBenefitsTitle}</h3>
+      <ul class="check-list benefits">
+        {
+          unetePage.patrocinadorBenefits.map((benefit) => (
+            <li>
+              <Check aria-hidden="true" />
+              <span>{benefit}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="action">
+      <a href="/contacto" class="btn btn-secondary">Contáctanos</a>
+    </div>
+  </Section>
 
   <!-- Donación Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="heading-2 text-forest-green mb-4">
-            {unetePage.donacionTitle}
-          </h2>
-          <p class="text-lg text-forest-green/90 max-w-2xl mx-auto">
-            {unetePage.donacionSubtitle}
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-stretch">
-          <!-- Donation Info -->
-          <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
-            <h3 class="text-lg font-semibold text-forest-green mb-4">{unetePage.donacionBenefitsTitle}</h3>
-            <ul class="space-y-3 text-forest-green/90 flex-grow">
-              {unetePage.donacionBenefits.map((benefit) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-sunrise-orange mt-1">•</span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-            <p class="mt-auto pt-4 text-sm text-forest-green/70">
-              {unetePage.donacionFooterNote}
-            </p>
-          </div>
-
-          <!-- Bank Details for Donations -->
-          <div class="flex flex-col">
-            <BankDetails concepto="Donación + tu nombre (opcional)" />
-          </div>
-        </div>
+  <Section tone="paper" ridge={3}>
+    <h2 class="heading-2">{unetePage.donacionTitle}</h2>
+    <p class="text">{unetePage.donacionSubtitle}</p>
+    <div class="columns donation">
+      <div class="card">
+        <h3 class="card-title">{unetePage.donacionBenefitsTitle}</h3>
+        <ul class="check-list benefits">
+          {
+            unetePage.donacionBenefits.map((benefit) => (
+              <li>
+                <Check aria-hidden="true" />
+                <span>{benefit}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="donation-note">{unetePage.donacionFooterNote}</p>
       </div>
+
+      <BankDetails concepto="Donación + tu nombre (opcional)" />
     </div>
-  </section>
+  </Section>
 
   <!-- FAQ Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="heading-2 text-forest-green mb-8 text-center">
-          Preguntas Frecuentes
-        </h2>
-
-        <div class="space-y-6">
-          {unetePage.faqItems.map((item) => (
-            <div class="bg-white rounded-lg shadow-md p-6">
-              <h3 class="font-semibold text-forest-green mb-2">{item.pregunta}</h3>
-              <p class="text-forest-green/90">
-                {item.respuesta}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+  <Section tone="tan" ridge={4}>
+    <h2 class="heading-2">Preguntas Frecuentes</h2>
+    <div class="questions">
+      {
+        unetePage.faqItems.map((item) => (
+          <div class="card question">
+            <h3>{item.pregunta}</h3>
+            <p>{item.respuesta}</p>
+          </div>
+        ))
+      }
     </div>
-  </section>
+  </Section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="heading-2 text-forest-green mb-6">
-          {unetePage.finalCtaTitle}
-        </h2>
-        <p class="text-lg text-forest-green/90 mb-8">
-          {unetePage.finalCtaText}
-        </p>
-        <a href="/contacto" class="btn btn-primary">
-          Contáctanos
-        </a>
-      </div>
+  <Section tone="green" ridge={5}>
+    <h2 class="heading-2">{unetePage.finalCtaTitle}</h2>
+    <p class="text">{unetePage.finalCtaText}</p>
+    <div class="action">
+      <a href="/contacto" class="btn btn-secondary">Contáctanos</a>
     </div>
-  </section>
+  </Section>
 </BaseLayout>
+
+<style>
+  .heading-1,
+  .heading-2,
+  .intro,
+  .text,
+  .action {
+    text-align: center;
+  }
+
+  .heading-1 {
+    margin-bottom: 22px;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    margin-bottom: 30px;
+  }
+
+  .intro,
+  .text {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-wrap: balance;
+  }
+
+  .intro {
+    font-size: 19px;
+  }
+
+  .presentation {
+    margin-bottom: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 980px;
+    margin: 40px auto 18px;
+    font-size: 24px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  /* Same irregular circle as the active link of the header. */
+  .step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 42px;
+    border: 2.5px solid var(--color-terracotta);
+    border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+    font-size: 24px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .card {
+    overflow-wrap: break-word;
+  }
+
+  .card-title {
+    margin-bottom: 20px;
+    font-size: 27px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .price {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #284c3e2e;
+    font-size: 33px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .benefits {
+    display: grid;
+    gap: 14px;
+    font-size: 18px;
+  }
+
+  h4 {
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 1.6;
+  }
+
+  .instructions {
+    display: grid;
+    gap: 12px;
+    padding-left: 22px;
+    list-style: decimal;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .instructions li {
+    padding-left: 6px;
+  }
+
+  .instructions li::marker {
+    color: var(--color-terracotta-dark);
+    font-weight: 500;
+  }
+
+  .sponsorship {
+    max-width: 680px;
+    margin: 0 auto 44px;
+  }
+
+  .donation-note {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #284c3e2e;
+    font-size: 17px;
+  }
+
+  .questions {
+    display: grid;
+    gap: 20px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .question {
+    padding: 22px;
+  }
+
+  .question h3 {
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .question p {
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 768px) {
+    .intro {
+      font-size: 22px;
+    }
+
+    .step {
+      margin: 52px auto 24px;
+      font-size: 27px;
+    }
+
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 34px 30px;
+    }
+
+    .donation {
+      align-items: stretch;
+    }
+
+    .price {
+      font-size: 38px;
+    }
+
+    .question {
+      padding: 26px 32px 28px;
+    }
+  }
+</style>
 
 <script>
   function initMembershipForm() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const form = document.getElementById('membership-form') as HTMLFormElement;
     const submitBtn = document.getElementById('membership-submit-btn') as HTMLButtonElement;
     const btnText = document.getElementById('membership-btn-text') as HTMLSpanElement;
@@ -379,7 +458,7 @@ import unetePage from '../content/unete-page/index.json';
           if (response.ok) {
             successMessage?.classList.remove('hidden');
             form.reset();
-            successMessage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            successMessage?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
           } else {
             const data = await response.json();
             showError(data.error || 'Hubo un problema al enviar la solicitud.');
@@ -397,7 +476,7 @@ import unetePage from '../content/unete-page/index.json';
     function showError(message: string) {
       if (errorText) errorText.textContent = message;
       errorMessage?.classList.remove('hidden');
-      errorMessage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      errorMessage?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
     }
   }
 

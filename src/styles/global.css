@@ -19,6 +19,7 @@
   --color-ochre: #d49645;
   --color-yellow: #ece364;
   --color-card: #fffefa;
+  --color-card-secondary: #efe5c9;
   --color-ink: #14261d;
   --color-background-light: #f9f8f4;
 
@@ -367,6 +368,82 @@ body {
     .card {
       padding: 32px 34px 36px;
     }
+  }
+
+  .card-secondary {
+    background: var(--color-card-secondary);
+  }
+
+  .check-list li {
+    display: flex;
+    gap: 12px;
+    line-height: 1.45;
+  }
+
+  .check-list svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--color-terracotta);
+    stroke-width: 2;
+  }
+
+  /*
+   * Form fields: a bottom line that thickens in orange on focus. The bottom
+   * padding shrinks as much as the line grows, so the field keeps its height.
+   * Orange lacks contrast on the card, so a line in the focus colour goes right
+   * under it and replaces the outline. It is a shadow, so it moves nothing.
+   */
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .field label span {
+    color: var(--color-terracotta-dark);
+  }
+
+  .field :is(input, textarea) {
+    display: block;
+    width: 100%;
+    padding: 8px 2px;
+    border-bottom: 1px solid #284c3ea6;
+    font-size: 18px;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field :is(input, textarea)::placeholder {
+    color: #5f766c;
+    opacity: 1;
+  }
+
+  .field :is(input, textarea):focus {
+    padding-bottom: 6px;
+    border-bottom: 3px solid var(--color-sunrise-orange);
+    box-shadow: 0 2px 0 var(--focus-color);
+    outline: none;
+  }
+
+  .form-note {
+    margin-top: 6px;
+    color: #4d665b;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .form-submit {
+    width: 100%;
+    margin: 6px 0 12px;
+    padding-inline: 12px;
   }
 
   /* White frame, slight tilt and two pieces of tape. */

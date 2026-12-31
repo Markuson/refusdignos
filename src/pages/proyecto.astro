@@ -69,11 +69,11 @@ import proyectoPage from '../content/proyecto-page/index.json';
   <!-- Impact Section -->
   <Section tone="paper" ridge={3}>
     <h2 class="heading-2">{proyectoPage.impactoTitle}</h2>
-    <ul class="checklist">
+    <ul class="check-list impact">
       {
         proyectoPage.impactoChecklist.map((item) => (
           <li>
-            <Check class="check" aria-hidden="true" />
+            <Check aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))
@@ -176,28 +176,16 @@ import proyectoPage from '../content/proyecto-page/index.json';
     text-wrap: pretty;
   }
 
-  .checklist {
+  .impact {
     display: grid;
     gap: 0 44px;
     max-width: 940px;
     margin: 0 auto 44px;
   }
 
-  .checklist li {
-    display: flex;
-    gap: 12px;
+  .impact li {
     padding: 12px 0;
     border-top: 1px solid #284c3e2e;
-    line-height: 1.45;
-  }
-
-  .check {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    margin-top: 3px;
-    color: var(--color-terracotta);
-    stroke-width: 2;
   }
 
   .stats {
@@ -242,7 +230,7 @@ import proyectoPage from '../content/proyecto-page/index.json';
       gap: 34px 30px;
     }
 
-    .checklist {
+    .impact {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-bottom: 64px;
     }
