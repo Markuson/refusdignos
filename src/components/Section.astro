@@ -1,0 +1,31 @@
+---
+// Component: Section.astro
+// Description: Page section on paper, tan or green. Tan and green carry contour
+// lines. Pass `ridge` when the section above has another colour.
+
+import type { ComponentProps } from 'astro/types';
+import Ridge from './Ridge.astro';
+
+interface Props {
+  tone: 'paper' | 'tan' | 'green';
+  ridge?: ComponentProps<typeof Ridge>['shape'];
+}
+
+const { tone, ridge } = Astro.props;
+---
+
+<section class:list={['section', `section-${tone}`]}>
+  {ridge && <Ridge shape={ridge} />}
+  <div class="section-content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-content {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+</style>

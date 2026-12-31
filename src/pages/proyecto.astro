@@ -14,10 +14,10 @@ import proyectoPage from '../content/proyecto-page/index.json';
   description="Siete amigos zaragozanos que rehabilitamos refugios libres. De una cuadra a un hotel: devolviendo dignidad a los espacios de montaña."
 >
   <!-- Hero Section -->
-  <section class="bg-background-dark text-forest-green" style="padding-top: 120px; padding-bottom: 80px;">
+  <section class="bg-background-light text-forest-green" style="padding-top: 120px; padding-bottom: 80px;">
     <div class="container mx-auto px-4 text-center">
       <div class="max-w-3xl mx-auto">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in-up">{proyectoPage.heroTitle}</h1>
+        <h1 class="heading-1 mb-4 fade-in-up">{proyectoPage.heroTitle}</h1>
         <p class="text-xl md:text-2xl fade-in-up">
           {proyectoPage.heroSubtitle}
         </p>
@@ -29,7 +29,7 @@ import proyectoPage from '../content/proyecto-page/index.json';
   <section class="py-16 bg-background-light">
     <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-6 text-center">
+        <h2 class="heading-2 text-forest-green mb-6 text-center">
           {proyectoPage.historiaTitle}
         </h2>
         <div class="prose prose-lg">
@@ -68,9 +68,9 @@ import proyectoPage from '../content/proyecto-page/index.json';
   </section>
 
   <!-- Values Section -->
-  <section class="py-16 bg-background-dark">
+  <section class="py-16 bg-background-light">
     <div class="container mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-12 text-center">
+      <h2 class="heading-2 text-forest-green mb-12 text-center">
         Nuestros Valores
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -93,7 +93,7 @@ import proyectoPage from '../content/proyecto-page/index.json';
   <section class="py-16 bg-background-light">
     <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-8">
+        <h2 class="heading-2 text-forest-green mb-8">
           {proyectoPage.impactoTitle}
         </h2>
         <div class="max-w-3xl mx-auto text-left mb-12">
@@ -116,23 +116,23 @@ import proyectoPage from '../content/proyecto-page/index.json';
   </section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-tan/30">
+  <section class="py-16 bg-background-light">
     <div class="container mx-auto px-4">
       <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-6">
+        <h2 class="heading-2 text-forest-green mb-6">
           {proyectoPage.ctaTitle}
         </h2>
         <p class="text-lg text-forest-green/90 mb-8">
           {proyectoPage.ctaText}
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 justify-center">
           <a href="/unete" class="btn btn-secondary">
             Hazte Socio
           </a>
           <a href="/colaboradores" class="btn btn-primary">
             Conoce a Nuestros Colaboradores
           </a>
-          <a href="/contacto" class="btn btn-outline">
+          <a href="/contacto" class="btn btn-primary">
             Contáctanos
           </a>
         </div>

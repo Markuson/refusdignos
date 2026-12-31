@@ -2,27 +2,13 @@
 // Component: Footer.astro
 // Description: Site footer with legal links, social media, and contact info
 
-import InstagramIcon from '../assets/icons/Instagram.svg';
-import FacebookIcon from '../assets/icons/Facebook.svg';
-import TikTokIcon from '../assets/icons/TikTok.svg';
 import globalSettings from '../content/global-settings/index.json';
+import Ridge from './Ridge.astro';
 
 const socialLinks = [
-  {
-    platform: 'Instagram',
-    url: globalSettings.instagramUrl,
-    Icon: InstagramIcon,
-  },
-  {
-    platform: 'Facebook',
-    url: globalSettings.facebookUrl,
-    Icon: FacebookIcon,
-  },
-  {
-    platform: 'TikTok',
-    url: globalSettings.tiktokUrl,
-    Icon: TikTokIcon,
-  },
+  { platform: 'Instagram', url: globalSettings.instagramUrl },
+  { platform: 'Facebook', url: globalSettings.facebookUrl },
+  { platform: 'TikTok', url: globalSettings.tiktokUrl },
 ];
 
 const legalLinks = [
@@ -32,28 +18,24 @@ const legalLinks = [
 ];
 ---
 
-<footer class="bg-[#D8C28E] text-forest-green">
-  <div class="container mx-auto px-4 py-8">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<footer class="site-footer">
+  <Ridge shape={5} />
+  <div class="content">
+    <div class="columns">
       <!-- About Section -->
       <div>
-        <h3 class="text-lg font-semibold mb-4">RefugiosLibresDignos</h3>
-        <p class="text-sm">
-          Devolviendo dignidad a los refugios libres.
-        </p>
+        <h3>RefugiosLibresDignos</h3>
+        <p>Devolviendo dignidad a los refugios libres.</p>
       </div>
 
       <!-- Legal Links -->
       <div>
-        <h3 class="text-lg font-semibold mb-4">Legal</h3>
-        <ul class="space-y-2 text-sm">
+        <h3>Legal</h3>
+        <ul>
           {
             legalLinks.map((link) => (
               <li>
-                <a
-                  href={link.href}
-                  class="hover:text-sunrise-orange transition-colors focus:outline-none focus:ring-2 focus:ring-sunrise-orange rounded"
-                >
+                <a href={link.href} class="text-link">
                   {link.label}
                 </a>
               </li>
@@ -64,27 +46,18 @@ const legalLinks = [
 
       <!-- Social Media & Contact -->
       <div>
-        <h3 class="text-lg font-semibold mb-4">Conéctate</h3>
-        <div class="flex space-x-4 mb-4">
+        <h3>Conéctate</h3>
+        <div class="social">
           {
             socialLinks.map((social) => (
-              <a
-                href={social.url}
-                aria-label={social.platform}
-                class="w-10 h-10 flex items-center justify-center bg-forest-green text-white rounded-full hover:bg-lime-green transition-colors focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <social.Icon class="w-5 h-5 fill-current" />
+              <a href={social.url} target="_blank" rel="noopener noreferrer">
+                {social.platform}
               </a>
             ))
           }
         </div>
-        <p class="text-sm">
-          Email: <a
-            href={`mailto:${globalSettings.contactEmail}`}
-            class="hover:text-sunrise-orange transition-colors focus:outline-none focus:ring-2 focus:ring-sunrise-orange rounded"
-          >
+        <p class="email">
+          Email: <a href={`mailto:${globalSettings.contactEmail}`} class="text-link">
             {globalSettings.contactEmail}
           </a>
         </p>
@@ -92,8 +65,96 @@ const legalLinks = [
     </div>
 
     <!-- Copyright -->
-    <div class="border-t border-forest-green/20 mt-8 pt-6 text-center text-sm">
-      <p>Página web creada por Marc Usón. Más info en <a href="mailto:hi@marcuson.dev" class="hover:text-sunrise-orange transition-colors">hi@marcuson.dev</a></p>
-    </div>
+    <p class="credits">
+      Página web creada por Marc Usón. Más info en <a href="mailto:hi@marcuson.dev" class="text-link"
+        >hi@marcuson.dev</a
+      >
+    </p>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    --section-color: var(--color-tan);
+    position: relative;
+    padding-top: 28px;
+    background: var(--section-color);
+  }
+
+  .site-footer::after {
+    content: '';
+    display: block;
+    height: var(--stripes-height);
+    background: var(--stripes);
+  }
+
+  .content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 32px;
+  }
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 25px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--color-forest-green);
+    color: var(--color-background-light);
+    font-weight: 600;
+  }
+
+  .social a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .email {
+    margin-top: 12px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .credits {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 2px dashed #284c3e80;
+    font-size: 15px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer {
+      padding-top: 36px;
+    }
+  }
+</style>

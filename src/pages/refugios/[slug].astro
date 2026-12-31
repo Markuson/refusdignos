@@ -60,10 +60,10 @@ const lightboxImages = imagenes.map((imagen) => ({
   </nav>
 
   <!-- Hero Section -->
-  <section class="bg-background-dark py-12">
+  <section class="bg-background-light py-12">
     <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto">
-        <h1 class="text-4xl md:text-5xl font-bold text-forest-green mb-6" transition:name={`refugio-title-${refugio.slug}`}>{title}</h1>
+        <h1 class="heading-1 heading-start text-forest-green mb-6" transition:name={`refugio-title-${refugio.slug}`}>{title}</h1>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-forest-green/80">
           <div class="flex items-center gap-2">
@@ -97,7 +97,7 @@ const lightboxImages = imagenes.map((imagen) => ({
   </section>
 
   <!-- Image Gallery Section -->
-  <section class="py-12 bg-white">
+  <section class="py-12 bg-background-light">
     <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -183,7 +183,7 @@ const lightboxImages = imagenes.map((imagen) => ({
     <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto">
         <div class="prose prose-lg max-w-none">
-          <h2 class="text-3xl font-bold text-forest-green mb-6">Sobre este refugio</h2>
+          <h2 class="heading-2 heading-start text-forest-green mb-6">Sobre este refugio</h2>
           <div class="text-forest-green/90 space-y-4 leading-relaxed whitespace-pre-line">
             {descripcionLarga}
           </div>
@@ -216,10 +216,10 @@ const lightboxImages = imagenes.map((imagen) => ({
   </section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-tan/30">
+  <section class="py-16 bg-background-light">
     <div class="container mx-auto px-4">
       <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-6">
+        <h2 class="heading-2 text-forest-green mb-6">
           ¿Quieres Apoyar Este Proyecto?
         </h2>
         <p class="text-lg text-forest-green/90 mb-8">
@@ -227,7 +227,7 @@ const lightboxImages = imagenes.map((imagen) => ({
           Hay muchas formas de colaborar: patrocinio económico, donación de materiales,
           o simplemente cuidando estos espacios cuando pases por ellos.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 justify-center">
           <a href="/colaboradores" class="btn btn-primary">
             Conoce a Nuestros Colaboradores
           </a>

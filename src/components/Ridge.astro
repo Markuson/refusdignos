@@ -1,0 +1,42 @@
+---
+// Component: Ridge.astro
+// Description: Mountain ridge divider. It sits on the top edge of its positioned
+// parent, over the end of the section above, in the parent's --section-color.
+
+import Ridge1 from '../assets/ridges/ridge-1.svg';
+import Ridge2 from '../assets/ridges/ridge-2.svg';
+import Ridge3 from '../assets/ridges/ridge-3.svg';
+import Ridge4 from '../assets/ridges/ridge-4.svg';
+import Ridge5 from '../assets/ridges/ridge-5.svg';
+
+const shapes = { 1: Ridge1, 2: Ridge2, 3: Ridge3, 4: Ridge4, 5: Ridge5 };
+
+export interface Props {
+  shape: keyof typeof shapes;
+}
+
+const Shape = shapes[Astro.props.shape];
+---
+
+<div class="ridge" aria-hidden="true"><Shape /></div>
+
+<style>
+  .ridge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: var(--ridge-height);
+    overflow: hidden;
+    color: var(--section-color);
+    pointer-events: none;
+  }
+
+  /* On narrow screens the shape keeps its width and is cut, not squeezed. */
+  .ridge :global(svg) {
+    display: block;
+    width: max(100%, 960px);
+    max-width: none;
+    height: 100%;
+  }
+</style>
