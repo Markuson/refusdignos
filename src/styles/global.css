@@ -76,6 +76,11 @@ html {
   scroll-padding-top: var(--header-height);
 }
 
+/* The page behind the enlarged photo stays still. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -126,8 +131,8 @@ body {
     outline-offset: 4px;
   }
 
-  /* The enlarged photo has a black backdrop. */
-  [role='dialog'] {
+  /* The enlarged photo has a dark green backdrop. */
+  dialog {
     --focus-color: var(--color-background-light);
   }
 }
@@ -269,6 +274,34 @@ body {
     background: var(--section-color);
   }
 
+  /* Page header: the first section of every inner page. */
+  .section:first-of-type {
+    --section-space-top: 52px;
+  }
+
+  /* Neighbours on the same paper have no divider, so they sit closer. */
+  .section-paper:has(+ .section-paper) {
+    --section-space-bottom: 24px;
+  }
+
+  .section-paper + .section-paper {
+    --section-space-top: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .section:first-of-type {
+      --section-space-top: 84px;
+    }
+
+    .section-paper:has(+ .section-paper) {
+      --section-space-bottom: 36px;
+    }
+
+    .section-paper + .section-paper {
+      --section-space-top: 36px;
+    }
+  }
+
   .section-paper {
     --section-color: var(--color-background-light);
   }
@@ -287,6 +320,53 @@ body {
     color: var(--color-background-light);
     background: var(--section-color) url('../assets/textures/contour-light.webp') center / cover;
     background-blend-mode: soft-light;
+  }
+
+  /* Cards: a linked card lifts and shows the stripes along its bottom edge. */
+  .card {
+    --card-shadow: 0 1px 2px #3b2c1733, 0 10px 22px #3b2c1721;
+    --card-shadow-lifted: 0 2px 3px #3b2c1733, 0 18px 32px #3b2c1738;
+    position: relative;
+    display: block;
+    padding: 26px 22px 30px;
+    background: var(--color-card);
+    box-shadow: var(--card-shadow);
+  }
+
+  a.card {
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+
+  a.card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15px;
+    background: var(--stripes);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.25s;
+  }
+
+  @media (hover: hover) {
+    a.card:is(:hover, :focus-visible) {
+      box-shadow: var(--card-shadow-lifted);
+      transform: translateY(-5px);
+    }
+
+    a.card:is(:hover, :focus-visible)::after {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      padding: 32px 34px 36px;
+    }
   }
 
   /* White frame, slight tilt and two pieces of tape. */

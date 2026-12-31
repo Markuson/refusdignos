@@ -3,14 +3,18 @@
 // Description: Display detailed information about a specific refugio
 
 import { getCollection, type CollectionEntry } from 'astro:content';
+import Altitude from '../../assets/icons/Altitude.svg';
+import Capacity from '../../assets/icons/Capacity.svg';
+import Dedication from '../../assets/icons/Dedication.svg';
+import Location from '../../assets/icons/Location.svg';
+import PhotoViewer from '../../components/PhotoViewer.astro';
+import Section from '../../components/Section.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildCloudinaryUrl, buildCloudinarySrcSet } from '../../lib/cloudinary';
+import { formatAltitude, knownValue } from '../../lib/refugio';
 
-// Same widths/sizes the old `astro:assets <Image widths={[600, 800]}
-// sizes="(max-width: 768px) 100vw, 50vw">` call used for this gallery, before
-// Story 1.3 swapped to Cloudinary URLs. 800/450 (16:9, matching the
-// `aspect-video` class on the gallery button below) are explicit width/height
-// so the browser can reserve layout space before the image loads.
+// 800/450 (16:9, like the gallery photos) are explicit width/height so the
+// browser can reserve layout space before the image loads.
 const GALLERY_WIDTHS = [600, 800];
 const GALLERY_SIZES = '(max-width: 768px) 100vw, 50vw';
 
@@ -28,18 +32,18 @@ type Props = {
 };
 
 const { refugio } = Astro.props;
-const { title, ubicacion, altitud, capacidad, descripcionCorta, descripcionLarga, brindadoA, imagenes, seoTitle, seoDescription } = refugio.data;
+const { title, ubicacion, descripcionCorta, descripcionLarga, imagenes, seoTitle, seoDescription } =
+  refugio.data;
+const altitud = knownValue(refugio.data.altitud);
+const capacidad = knownValue(refugio.data.capacidad);
+
+const paragraphs = descripcionLarga.trim().split(/\n\s*\n/);
 
 // Convert markdown bold syntax to HTML
-const brindadoAHtml = brindadoA?.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-
-// Full-size Cloudinary URLs for the lightbox script (define:vars only
-// serializes plain data, so these are built here rather than passed as
-// `imagenes` + a client-side URL builder).
-const lightboxImages = imagenes.map((imagen) => ({
-  src: buildCloudinaryUrl(imagen.publicId, 'w_1600,f_auto,q_auto'),
-  alt: imagen.alt,
-}));
+const brindadoAHtml = knownValue(refugio.data.brindadoA)?.replace(
+  /\*\*(.*?)\*\*/g,
+  '<strong>$1</strong>'
+);
 ---
 
 <BaseLayout
@@ -47,286 +51,324 @@ const lightboxImages = imagenes.map((imagen) => ({
   description={seoDescription || descripcionCorta}
 >
   <!-- Breadcrumb Navigation -->
-  <nav class="bg-background-light py-3" style="margin-top: 80px;">
-    <div class="container mx-auto px-4">
-      <ol class="flex items-center space-x-2 text-sm text-forest-green/70">
-        <li><a href="/" class="hover:text-sunrise-orange transition-colors">Inicio</a></li>
-        <li><span class="text-forest-green/40">/</span></li>
-        <li><a href="/refugios" class="hover:text-sunrise-orange transition-colors">Refugios</a></li>
-        <li><span class="text-forest-green/40">/</span></li>
-        <li class="text-forest-green font-semibold">{title}</li>
-      </ol>
-    </div>
+  <nav class="breadcrumb" aria-label="Ruta">
+    <ol>
+      <li><a href="/">Inicio</a></li>
+      <li><span class="separator" aria-hidden="true">/</span><a href="/refugios">Refugios</a></li>
+      <li aria-current="page"><span class="separator" aria-hidden="true">/</span>{title}</li>
+    </ol>
   </nav>
 
   <!-- Hero Section -->
-  <section class="bg-background-light py-12">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <h1 class="heading-1 heading-start text-forest-green mb-6" transition:name={`refugio-title-${refugio.slug}`}>{title}</h1>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-forest-green/80">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">📍</span>
-            <div>
-              <div class="text-xs text-forest-green/60 uppercase tracking-wide">Ubicación</div>
-              <div class="font-semibold">{ubicacion}</div>
-            </div>
+  <Section tone="tan">
+    <div class="column">
+      <h1 class="heading-1 heading-start" transition:name={`refugio-title-${refugio.slug}`}>
+        {title}
+      </h1>
+      <dl class="facts">
+        <div class="fact">
+          <Location class="icon" aria-hidden="true" />
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{ubicacion}</dd>
           </div>
-          {altitud && altitud !== 'COMPLETAR' && (
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">⛰️</span>
-              <div>
-                <div class="text-xs text-forest-green/60 uppercase tracking-wide">Altitud</div>
-                <div class="font-semibold">{altitud}</div>
-              </div>
-            </div>
-          )}
-          {capacidad && capacidad !== 'COMPLETAR' && (
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">👥</span>
-              <div>
-                <div class="text-xs text-forest-green/60 uppercase tracking-wide">Capacidad</div>
-                <div class="font-semibold">{capacidad}</div>
-              </div>
-            </div>
-          )}
         </div>
-      </div>
+        {
+          altitud && (
+            <div class="fact">
+              <Altitude class="icon" aria-hidden="true" />
+              <div>
+                <dt>Altitud</dt>
+                <dd>{formatAltitude(altitud)}</dd>
+              </div>
+            </div>
+          )
+        }
+        {
+          capacidad && (
+            <div class="fact">
+              <Capacity class="icon" aria-hidden="true" />
+              <div>
+                <dt>Capacidad</dt>
+                <dd>{capacidad}</dd>
+              </div>
+            </div>
+          )
+        }
+      </dl>
     </div>
-  </section>
+  </Section>
 
   <!-- Image Gallery Section -->
-  <section class="py-12 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {imagenes.map((imagen, index) => (
-            <button
-              type="button"
-              class="relative bg-tan/30 rounded-lg overflow-hidden aspect-video cursor-pointer hover:opacity-90 transition-opacity"
-              data-lightbox-index={index}
-              aria-label={`Ver imagen ${index + 1} en pantalla completa`}
-            >
-              <img
-                src={buildCloudinaryUrl(imagen.publicId, 'w_800,f_auto,q_auto')}
-                srcset={buildCloudinarySrcSet(imagen.publicId, GALLERY_WIDTHS)}
-                sizes={GALLERY_SIZES}
-                width="800"
-                height="450"
-                alt={imagen.alt}
-                class="w-full h-full object-cover"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                transition:name={index === 0 ? `refugio-image-${refugio.slug}` : undefined}
-              />
-            </button>
-          ))}
-        </div>
-
-        {imagenes.length === 0 && (
-          <div class="bg-tan/30 rounded-lg p-16 text-center">
-            <p class="text-forest-green/70">Galería de imágenes próximamente</p>
+  <Section tone="paper" ridge={1}>
+    <div class="column">
+      {
+        imagenes.length > 0 ? (
+          <div class="gallery">
+            {imagenes.map((imagen, index) => (
+              <button
+                type="button"
+                class="photo"
+                data-photo-src={buildCloudinaryUrl(imagen.publicId, 'w_1600,f_auto,q_auto')}
+                data-photo-alt={imagen.alt}
+                aria-label={`Ver imagen ${index + 1} en pantalla completa`}
+              >
+                <img
+                  src={buildCloudinaryUrl(imagen.publicId, 'w_800,f_auto,q_auto')}
+                  srcset={buildCloudinarySrcSet(imagen.publicId, GALLERY_WIDTHS)}
+                  sizes={GALLERY_SIZES}
+                  width="800"
+                  height="450"
+                  alt={imagen.alt}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  transition:name={index === 0 ? `refugio-image-${refugio.slug}` : undefined}
+                />
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+        ) : (
+          <p class="text">Galería de imágenes próximamente</p>
+        )
+      }
     </div>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center" role="dialog" aria-modal="true" aria-label="Galería de imágenes">
-    <button
-      id="lightbox-close"
-      class="absolute top-4 right-4 text-white hover:text-sunrise-orange transition-colors p-2 z-10"
-      aria-label="Cerrar galería"
-    >
-      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-
-    <button
-      id="lightbox-prev"
-      class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-sunrise-orange transition-colors p-2 disabled:opacity-30 disabled:cursor-not-allowed"
-      aria-label="Imagen anterior"
-    >
-      <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-
-    <div class="max-w-7xl max-h-[90vh] w-full mx-4 flex items-center justify-center">
-      <img
-        id="lightbox-image"
-        src=""
-        alt=""
-        class="max-w-full max-h-[90vh] object-contain"
-      />
-    </div>
-
-    <button
-      id="lightbox-next"
-      class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-sunrise-orange transition-colors p-2 disabled:opacity-30 disabled:cursor-not-allowed"
-      aria-label="Imagen siguiente"
-    >
-      <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
-
-    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">
-      <span id="lightbox-counter"></span>
-    </div>
-  </div>
+  </Section>
 
   <!-- Description Section -->
-  <section class="py-12 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="prose prose-lg max-w-none">
-          <h2 class="heading-2 heading-start text-forest-green mb-6">Sobre este refugio</h2>
-          <div class="text-forest-green/90 space-y-4 leading-relaxed whitespace-pre-line">
-            {descripcionLarga}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Section tone="paper">
+    <h2 class="heading-2">Sobre este refugio</h2>
+    {paragraphs.map((paragraph) => <p class="paragraph">{paragraph}</p>)}
+  </Section>
 
   <!-- Brindado A Section & Back Link -->
-  <section class="py-12 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto space-y-8">
-        {brindadoA && (
-          <div class="bg-white rounded-lg p-8 shadow-md">
-            <h2 class="text-2xl font-bold text-forest-green mb-4 flex items-center gap-2">
-              <span class="text-3xl">❤️</span>
+  <Section tone="paper">
+    <div class="column">
+      {
+        brindadoAHtml && (
+          <div class="card dedication">
+            <h2>
+              <Dedication class="icon" aria-hidden="true" />
               Brindado a
             </h2>
-            <p class="text-forest-green/90 text-lg leading-relaxed" set:html={brindadoAHtml} />
+            <p set:html={brindadoAHtml} />
           </div>
-        )}
-
-        <div class="text-center">
-          <a href="/refugios" class="btn btn-secondary inline-block">
-            ← Volver a todos los refugios
-          </a>
-        </div>
+        )
+      }
+      <div class="actions">
+        <a href="/refugios" class="btn btn-primary">← Volver a todos los refugios</a>
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="heading-2 text-forest-green mb-6">
-          ¿Quieres Apoyar Este Proyecto?
-        </h2>
-        <p class="text-lg text-forest-green/90 mb-8">
-          Cada refugio es posible gracias a la colaboración de voluntarios, donantes y colaboradores.
-          Hay muchas formas de colaborar: patrocinio económico, donación de materiales,
-          o simplemente cuidando estos espacios cuando pases por ellos.
-        </p>
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 justify-center">
-          <a href="/colaboradores" class="btn btn-primary">
-            Conoce a Nuestros Colaboradores
-          </a>
-          <a href="/contacto" class="btn btn-primary">
-            Contáctanos
-          </a>
-        </div>
-      </div>
+  <Section tone="green" ridge={4}>
+    <h2 class="heading-2">¿Quieres Apoyar Este Proyecto?</h2>
+    <p class="text">
+      Cada refugio es posible gracias a la colaboración de voluntarios, donantes y colaboradores.
+      Hay muchas formas de colaborar: patrocinio económico, donación de materiales, o simplemente
+      cuidando estos espacios cuando pases por ellos.
+    </p>
+    <div class="actions">
+      <a href="/colaboradores" class="btn btn-secondary">Conoce a Nuestros Colaboradores</a>
+      <a href="/contacto" class="btn btn-secondary">Contáctanos</a>
     </div>
-  </section>
+  </Section>
+
+  <PhotoViewer />
 </BaseLayout>
 
-<script define:vars={{ images: lightboxImages }}>
-  // Lightbox functionality
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImage = document.getElementById('lightbox-image');
-  const lightboxCounter = document.getElementById('lightbox-counter');
-  const closeBtn = document.getElementById('lightbox-close');
-  const prevBtn = document.getElementById('lightbox-prev');
-  const nextBtn = document.getElementById('lightbox-next');
-  const imageButtons = document.querySelectorAll('[data-lightbox-index]');
-
-  let currentIndex = 0;
-  const totalImages = images.length;
-
-  function openLightbox(index) {
-    currentIndex = index;
-    updateLightbox();
-    lightbox.classList.remove('hidden');
-    lightbox.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.add('hidden');
-    lightbox.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  function updateLightbox() {
-    const current = images[currentIndex];
-    lightboxImage.src = current.src;
-    lightboxImage.alt = current.alt;
-    lightboxCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
-
-    // Update button states
-    prevBtn.disabled = currentIndex === 0;
-    nextBtn.disabled = currentIndex === totalImages - 1;
-  }
-
-  function showNext() {
-    if (currentIndex < totalImages - 1) {
-      currentIndex++;
-      updateLightbox();
-    }
-  }
-
-  function showPrev() {
-    if (currentIndex > 0) {
-      currentIndex--;
-      updateLightbox();
-    }
-  }
-
-  // Event listeners
-  imageButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const index = parseInt(btn.getAttribute('data-lightbox-index'));
-      openLightbox(index);
-    });
-  });
-
-  closeBtn?.addEventListener('click', closeLightbox);
-  nextBtn?.addEventListener('click', showNext);
-  prevBtn?.addEventListener('click', showPrev);
-
-  // Close on background click
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  // Keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('hidden')) {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') showNext();
-      if (e.key === 'ArrowLeft') showPrev();
-    }
-  });
-</script>
-
 <style>
-  .prose {
-    color: inherit;
+  .column,
+  .breadcrumb ol {
+    max-width: 980px;
+    margin: 0 auto;
   }
 
-  .prose h2 {
-    color: var(--color-forest-green);
+  .breadcrumb {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb a {
+    text-decoration: underline;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .breadcrumb [aria-current] {
+    font-weight: 500;
+  }
+
+  .separator {
+    margin: 0 10px;
+    color: #6b5a2f;
+    font-weight: 400;
+  }
+
+  .heading-1 {
+    text-wrap: balance;
+  }
+
+  .facts {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    line-height: 1.35;
+  }
+
+  .fact {
+    display: flex;
+    gap: 12px;
+  }
+
+  .fact .icon {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    color: var(--color-terracotta-dark);
+  }
+
+  dt {
+    font-size: 16px;
+  }
+
+  dd {
+    font-weight: 500;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 32px;
+  }
+
+  .photo {
+    position: relative;
+    padding: 12px 12px 16px;
+    background: var(--color-card);
+    box-shadow:
+      0 1px 2px #3b2c1733,
+      0 10px 22px #3b2c1721;
+    cursor: pointer;
+    transform: rotate(-0.7deg);
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .photo:nth-child(even) {
+    transform: rotate(0.6deg);
+  }
+
+  /* Tape */
+  .photo::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: calc(50% - 50px);
+    z-index: 1;
+    width: 100px;
+    height: 27px;
+    background: #d8c28ee6;
+    transform: rotate(-1.5deg);
+  }
+
+  .photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) {
+    .photo:is(:hover, :focus-visible) {
+      box-shadow:
+        0 2px 3px #3b2c1733,
+        0 18px 32px #3b2c1738;
+      transform: translateY(-4px);
+    }
+  }
+
+  .heading-2 {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .paragraph {
+    max-width: 760px;
+    margin: 0 auto 22px;
+    text-wrap: pretty;
+    white-space: pre-line;
+  }
+
+  .dedication {
+    margin-bottom: 44px;
+    text-wrap: pretty;
+  }
+
+  .dedication h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 29px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .dedication .icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: var(--color-terracotta);
+  }
+
+  .text {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px 26px;
+  }
+
+  @media (min-width: 768px) {
+    .breadcrumb {
+      padding-block: 12px;
+    }
+
+    /* One column per fact, so a missing one leaves no gap. */
+    .facts {
+      grid-template-columns: 1.7fr;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      gap: 34px;
+      margin-top: 34px;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 38px 34px;
+    }
+
+    .dedication h2 {
+      font-size: 34px;
+      font-weight: 300;
+    }
+
+    .actions {
+      flex-flow: row wrap;
+    }
   }
 </style>
