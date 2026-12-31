@@ -1,0 +1,60 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Home page and shared look"
+description = "The home page has the approved design, and every other page already uses the new type, header, footer and buttons without breaking."
+verify = "In the built site, the home page matches its mockups at 1360 and 390 px, and every other page opens with the new header and no broken layout."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+context = ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
+references = ["design — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/home-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/home-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/menu-mobile.html"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+done_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Refuge list and detail"
+description = "Visitors browse the refuges in the new cards and open a detail page with a taped photo gallery and an enlarged view."
+verify = "In the built site, the 17 refuges show in the list, and a refuge without capacity or dedication shows no empty gap."
+covers = ["REQ-07", "REQ-08", "REQ-09", "REQ-10", "REQ-11"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
+references = ["design — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/refuge-list-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/refuge-list-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/cards-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/cards-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/refuge-detail-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/refuge-detail-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/enlarged-photo-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/enlarged-photo-mobile.html"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Proyecto and Colaboradores"
+description = "Both pages have the approved design, and the client picks the icon of each value from a list in the admin panel."
+verify = "Changing a value icon in the admin panel changes it on Proyecto, and every logo on Colaboradores is legible."
+covers = ["REQ-12", "REQ-13", "REQ-14", "REQ-15"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
+references = ["design — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/proyecto-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/proyecto-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/colaboradores-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/colaboradores-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/cards-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/cards-mobile.html"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Únete, Contacto and legal pages"
+description = "The remaining pages have the approved design and both forms still deliver."
+verify = "Both forms submit and show their messages in the new style, and the home page reaches the agreed Lighthouse scores."
+covers = ["REQ-16", "REQ-17", "REQ-18", "REQ-19"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+context = ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
+references = ["design — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/unete-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/unete-mobile.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/contacto-web.html", "mockup — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/mockups/contacto-mobile.html"]
+after = [1, 2, 3]
+hitl = false
+risk = "medium"
+refine = true

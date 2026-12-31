@@ -1,0 +1,6 @@
+[[epic]]
+id = 1
+slug = "epic-visual-redesign"
+title = "The website looks like the mountain refuges it talks about"
+description = "Every public page has the approved design and keeps its structure, copy and functions."
+covers = ["CAP-1"]
