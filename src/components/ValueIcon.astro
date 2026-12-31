@@ -1,0 +1,40 @@
+---
+// Component: ValueIcon.astro
+// Description: Decorative line icon of a value, from the name stored by the admin panel.
+
+import Altitude from '../assets/icons/Altitude.svg';
+import Capacity from '../assets/icons/Capacity.svg';
+import Dedication from '../assets/icons/Dedication.svg';
+import House from '../assets/icons/House.svg';
+import Leaf from '../assets/icons/Leaf.svg';
+import Recycling from '../assets/icons/Recycling.svg';
+import Tools from '../assets/icons/Tools.svg';
+import { valueIconName, type ValueIconName } from '../lib/value-icons';
+
+interface Props {
+  icon: string | undefined;
+}
+
+const drawings: Record<ValueIconName, typeof Altitude> = {
+  montana: Altitude,
+  personas: Capacity,
+  reciclaje: Recycling,
+  corazon: Dedication,
+  herramientas: Tools,
+  casa: House,
+  hoja: Leaf,
+};
+
+const Drawing = drawings[valueIconName(Astro.props.icon)];
+---
+
+<Drawing class="value-icon" aria-hidden="true" />
+
+<style>
+  .value-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--color-terracotta);
+    stroke-width: 1;
+  }
+</style>
