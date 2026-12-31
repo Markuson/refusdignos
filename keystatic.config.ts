@@ -4,6 +4,7 @@
 import { collection, config, fields, singleton } from '@keystatic/core';
 import { cloudinaryField } from './src/components/admin/cloudinary-field';
 import { logoField } from './src/components/admin/logo-field';
+import { DEFAULT_VALUE_ICON, VALUE_ICONS } from './src/lib/value-icons';
 
 /**
  * Access control note (Story 1.1):
@@ -476,9 +477,10 @@ export default config({
         }),
         valores: fields.array(
           fields.object({
-            icono: fields.text({
-              label: 'Icono (emoji)',
-              validation: { isRequired: true },
+            icono: fields.select({
+              label: 'Icono',
+              options: VALUE_ICONS,
+              defaultValue: DEFAULT_VALUE_ICON,
             }),
             titulo: fields.text({
               label: 'Título',

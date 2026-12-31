@@ -3,6 +3,9 @@
 // Description: Organization mission, values, and impact
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ValueIcon from '../components/ValueIcon.astro';
+import Check from '../assets/icons/Check.svg';
 import { Image } from 'astro:assets';
 import nosotros1 from '../assets/images/nosotros1.webp';
 import nosotros2 from '../assets/images/nosotros2.webp';
@@ -14,129 +17,240 @@ import proyectoPage from '../content/proyecto-page/index.json';
   description="Siete amigos zaragozanos que rehabilitamos refugios libres. De una cuadra a un hotel: devolviendo dignidad a los espacios de montaña."
 >
   <!-- Hero Section -->
-  <section class="bg-background-dark text-forest-green" style="padding-top: 120px; padding-bottom: 80px;">
-    <div class="container mx-auto px-4 text-center">
-      <div class="max-w-3xl mx-auto">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in-up">{proyectoPage.heroTitle}</h1>
-        <p class="text-xl md:text-2xl fade-in-up">
-          {proyectoPage.heroSubtitle}
-        </p>
-      </div>
-    </div>
-  </section>
+  <Section tone="tan">
+    <h1 class="heading-1 fade-in-up">{proyectoPage.heroTitle}</h1>
+    <p class="intro fade-in-up">{proyectoPage.heroSubtitle}</p>
+  </Section>
 
   <!-- Mission Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-6 text-center">
-          {proyectoPage.historiaTitle}
-        </h2>
-        <div class="prose prose-lg">
-          <p class="text-lg text-forest-green/90 mb-4">
-            {proyectoPage.historiaParagraph1}
-          </p>
-          <div class="my-8 rounded-lg overflow-hidden max-w-2xl mx-auto">
-            <Image
-              src={nosotros2}
-              alt="Trabajo en los refugios"
-              class="w-full h-auto"
-              widths={[400, 600]}
-              sizes="(max-width: 768px) 100vw, 600px"
-              loading="lazy"
-            />
-          </div>
-          <p class="text-lg text-forest-green/90 mb-4">
-            {proyectoPage.historiaParagraph2}
-          </p>
-          <p class="text-lg text-forest-green/90 mb-4">
-            {proyectoPage.historiaParagraph3}
-          </p>
-          <div class="my-8 rounded-lg overflow-hidden max-w-md mx-auto">
-            <Image
-              src={nosotros1}
-              alt="Equipo de Refugios Libres Dignos"
-              class="w-full h-auto"
-              widths={[300, 400]}
-              sizes="(max-width: 768px) 100vw, 400px"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
+  <Section tone="paper" ridge={1}>
+    <h2 class="heading-2">{proyectoPage.historiaTitle}</h2>
+    <p class="text">{proyectoPage.historiaParagraph1}</p>
+    <div class="taped-photo work-photo">
+      <Image
+        src={nosotros2}
+        alt="Trabajo en los refugios"
+        class="h-auto w-full"
+        widths={[400, 650, 1300]}
+        sizes="(max-width: 720px) calc(100vw - 72px), 648px"
+        loading="lazy"
+      />
     </div>
-  </section>
+    <p class="text">{proyectoPage.historiaParagraph2}</p>
+    <p class="text">{proyectoPage.historiaParagraph3}</p>
+    <div class="taped-photo team-photo">
+      <Image
+        src={nosotros1}
+        alt="Equipo de Refugios Libres Dignos"
+        class="h-auto w-full"
+        widths={[400, 800]}
+        sizes="(max-width: 470px) calc(100vw - 72px), 400px"
+        loading="lazy"
+      />
+    </div>
+  </Section>
 
   <!-- Values Section -->
-  <section class="py-16 bg-background-dark">
-    <div class="container mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-12 text-center">
-        Nuestros Valores
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        {proyectoPage.valores.map((valor) => (
-          <div class="bg-white p-6 rounded-lg shadow-md">
-            <div class="text-4xl mb-4">{valor.icono}</div>
-            <h3 class="text-xl font-semibold text-forest-green mb-3">
-              {valor.titulo}
-            </h3>
-            <p class="text-forest-green/80">
-              {valor.descripcion}
-            </p>
+  <Section tone="tan" ridge={2}>
+    <h2 class="heading-2">Nuestros Valores</h2>
+    <div class="values">
+      {
+        proyectoPage.valores.map((valor) => (
+          <div class="card value">
+            <ValueIcon icon={valor.icono} />
+            <h3>{valor.titulo}</h3>
+            <p>{valor.descripcion}</p>
           </div>
-        ))}
-      </div>
+        ))
+      }
     </div>
-  </section>
+  </Section>
 
   <!-- Impact Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-8">
-          {proyectoPage.impactoTitle}
-        </h2>
-        <div class="max-w-3xl mx-auto text-left mb-12">
-          <ul class="space-y-3 text-lg text-forest-green/90">
-            {proyectoPage.impactoChecklist.map((item) => (
-              <li>✓ {item}</li>
-            ))}
-          </ul>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {proyectoPage.impactoStats.map((stat) => (
-            <div>
-              <div class="text-5xl font-bold text-sunrise-orange mb-2">{stat.numero}</div>
-              <p class="text-lg text-forest-green">{stat.etiqueta}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+  <Section tone="paper" ridge={3}>
+    <h2 class="heading-2">{proyectoPage.impactoTitle}</h2>
+    <ul class="check-list impact">
+      {
+        proyectoPage.impactoChecklist.map((item) => (
+          <li>
+            <Check aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="stats">
+      {
+        proyectoPage.impactoStats.map((stat) => (
+          <div class="stat">
+            <div class="figure">{stat.numero}</div>
+            <p>{stat.etiqueta}</p>
+          </div>
+        ))
+      }
     </div>
-  </section>
+  </Section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-tan/30">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-forest-green mb-6">
-          {proyectoPage.ctaTitle}
-        </h2>
-        <p class="text-lg text-forest-green/90 mb-8">
-          {proyectoPage.ctaText}
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/unete" class="btn btn-secondary">
-            Hazte Socio
-          </a>
-          <a href="/colaboradores" class="btn btn-primary">
-            Conoce a Nuestros Colaboradores
-          </a>
-          <a href="/contacto" class="btn btn-outline">
-            Contáctanos
-          </a>
-        </div>
-      </div>
+  <Section tone="green" ridge={4}>
+    <h2 class="heading-2">{proyectoPage.ctaTitle}</h2>
+    <p class="text">{proyectoPage.ctaText}</p>
+    <div class="actions">
+      <a href="/unete" class="btn btn-primary">Hazte Socio</a>
+      <a href="/colaboradores" class="btn btn-secondary">Conoce a Nuestros Colaboradores</a>
+      <a href="/contacto" class="btn btn-primary">Contáctanos</a>
     </div>
-  </section>
+  </Section>
 </BaseLayout>
+
+<style>
+  .heading-1,
+  .heading-2,
+  .intro,
+  .text,
+  .stats {
+    text-align: center;
+  }
+
+  .heading-1 {
+    margin-bottom: 22px;
+  }
+
+  .heading-2 {
+    margin-bottom: 30px;
+  }
+
+  .intro,
+  .text {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-wrap: balance;
+  }
+
+  .intro {
+    font-size: 19px;
+  }
+
+  .actions {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px 26px;
+  }
+
+  .taped-photo {
+    width: calc(100% - 12px);
+    margin: 32px auto 40px;
+  }
+
+  .work-photo {
+    max-width: 680px;
+  }
+
+  .team-photo {
+    max-width: 430px;
+    transform: rotate(-1.1deg);
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .value {
+    overflow-wrap: break-word;
+  }
+
+  .value h3 {
+    margin: 16px 0 10px;
+    font-size: 27px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .value p {
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .impact {
+    display: grid;
+    gap: 0 44px;
+    max-width: 940px;
+    margin: 0 auto 44px;
+  }
+
+  .impact li {
+    padding: 12px 0;
+    border-top: 1px solid #284c3e2e;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 26px 30px;
+  }
+
+  /* The client writes the figures, so a long one breaks instead of overflowing. */
+  .stat {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .figure {
+    color: var(--color-terracotta);
+    font-size: 76px;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .stat p {
+    font-size: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .intro {
+      font-size: 22px;
+    }
+
+    .actions {
+      flex-flow: row wrap;
+    }
+
+    .taped-photo {
+      margin: 44px auto 48px;
+    }
+
+    .values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 30px;
+    }
+
+    .impact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 64px;
+    }
+
+    .stats {
+      flex-flow: row wrap;
+    }
+
+    .stat {
+      flex: 1 1 300px;
+    }
+
+    .figure {
+      font-size: 92px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .values {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

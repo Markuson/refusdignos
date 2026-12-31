@@ -7,17 +7,17 @@
   "historiaParagraph3": "Hoy, nuestro proyecto lleva 15 refugios rehabilitados y nos hemos fijado el reto de sumar seis nuevos cada año. Cada fin de semana que dedicamos a esto es una excusa perfecta para pasar tiempo juntos, hacer el bien en la montaña, y transmitir un mensaje claro: lo que es de todos, todos debemos cuidarlo.",
   "valores": [
     {
-      "icono": "🏔️",
+      "icono": "montana",
       "titulo": "Dignidad",
       "descripcion": "Convertimos cuadras en hoteles. Cada refugio que rehabilitamos merece ser un espacio acogedor donde cualquier montañero se sienta cómodo y respetado."
     },
     {
-      "icono": "🤝",
+      "icono": "personas",
       "titulo": "Responsabilidad Compartida",
       "descripcion": "Lo que es libre y de todos debe ser cuidado por todos. Creamos conciencia de que estos espacios son responsabilidad de toda la comunidad montañera."
     },
     {
-      "icono": "♻️",
+      "icono": "reciclaje",
       "titulo": "Materiales Reciclados",
       "descripcion": "Utilizamos materiales reciclados y donados. Cada refugio tiene su propia atmósfera creada con piezas que tienen una segunda vida."
     }

@@ -27,7 +27,7 @@ refusdignos/
 │   ├── front-end-spec.md   # UI/UX specifications
 │   └── development-roadmap.md  # 4-week implementation plan
 ├── public/                  # Static assets
-│   ├── fonts/              # Inter font files (to be added)
+│   ├── fonts/              # Jost font file and its licence
 │   └── favicon.svg
 ├── src/
 │   ├── components/         # Reusable Astro components
@@ -56,7 +56,7 @@ refusdignos/
 
 ### Typography
 
-- **Font Family:** Inter (400, 600, 700 weights)
+- **Font Family:** Jost (300, 400, 500, 600 weights), self-hosted
 - **Base Size:** 18px
 - **Responsive:** Scales from 16px (mobile) to 18px (desktop)
 
@@ -95,15 +95,12 @@ All commands are run from the root of the project:
    - Get a free API key at [https://web3forms.com/](https://web3forms.com/)
    - Add your key: `PUBLIC_WEB3FORMS_KEY=your_api_key_here`
 
-4. **Download Inter fonts** (optional, uses system fonts as fallback)
-   - See `public/fonts/README.md` for instructions
-
-5. **Start development server**
+4. **Start development server**
    ```bash
    pnpm dev
    ```
 
-6. **Open browser**
+5. **Open browser**
    - Navigate to `http://localhost:4321`
 
 ## 📦 Building for Production

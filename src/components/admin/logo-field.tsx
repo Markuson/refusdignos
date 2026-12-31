@@ -11,7 +11,7 @@
  * scope for this story, so this field supports BOTH input modes but always
  * collapses to ONE flat string on save -- never a `{discriminant, value}`
  * shape -- so `src/content/config.ts`'s `logo: z.string()` and
- * `colaboradores.astro`'s `<img src={logo}>` need zero changes.
+ * `ColaboradorCard.astro`'s `<img src={logo}>` need zero changes.
  *
  * Like `cloudinaryField`, this is a hand-built `BasicFormField` object
  * (`@keystatic/core@0.5.51` has no `fields.custom()`). It intentionally does

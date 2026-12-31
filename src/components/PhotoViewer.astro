@@ -1,0 +1,158 @@
+---
+// Component: PhotoViewer.astro
+// Description: Enlarged photo over the page. It opens from the buttons of the
+// page that carry `data-photo-src` and `data-photo-alt`.
+---
+
+<dialog class="viewer" data-photo-viewer aria-label="Galería de imágenes">
+  <img alt="" data-viewer-image />
+  <button type="button" class="control close" data-viewer-close aria-label="Cerrar galería">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5L5 19"></path>
+    </svg>
+  </button>
+  <button type="button" class="control prev" data-viewer-prev aria-label="Imagen anterior">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7"></path>
+    </svg>
+  </button>
+  <button type="button" class="control next" data-viewer-next aria-label="Imagen siguiente">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7"></path>
+    </svg>
+  </button>
+  <p class="counter" data-viewer-counter aria-live="polite"></p>
+</dialog>
+
+<style>
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: #14261df5;
+    color: var(--color-background-light);
+  }
+
+  .viewer[open] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+  }
+
+  .viewer::backdrop {
+    background: none;
+  }
+
+  .viewer img {
+    max-width: calc(100% - 40px);
+    max-height: calc(100% - 130px);
+    border: solid var(--color-card);
+    border-width: 12px 12px 16px;
+  }
+
+  .control {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--color-card);
+    color: var(--color-forest-green);
+    cursor: pointer;
+  }
+
+  .control[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .control svg {
+    width: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .prev,
+  .next {
+    bottom: 18px;
+  }
+
+  .prev {
+    left: 16px;
+  }
+
+  .next {
+    right: 16px;
+  }
+
+  .counter {
+    position: absolute;
+    bottom: 28px;
+    font-size: 18px;
+  }
+
+  @media (min-width: 768px) {
+    /* The arrows sit at the sides of the photo, never over it. */
+    .viewer img {
+      max-width: calc(100% - 200px);
+    }
+
+    .control {
+      width: 56px;
+      height: 56px;
+    }
+
+    .close {
+      top: 24px;
+      right: 24px;
+    }
+
+    .prev,
+    .next {
+      top: calc(50% - 28px);
+      bottom: auto;
+    }
+
+    .prev {
+      left: 24px;
+    }
+
+    .next {
+      right: 24px;
+    }
+
+    .counter {
+      bottom: 18px;
+    }
+  }
+</style>
+
+<script>
+  import { setupPhotoViewer } from '../lib/photo-viewer';
+
+  let teardown: (() => void) | undefined;
+
+  function stopViewer() {
+    teardown?.();
+    teardown = undefined;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    stopViewer();
+    const dialog = document.querySelector<HTMLDialogElement>('[data-photo-viewer]');
+    if (!dialog) return;
+    teardown = setupPhotoViewer(dialog, [
+      ...document.querySelectorAll<HTMLElement>('[data-photo-src]'),
+    ]);
+  });
+  document.addEventListener('astro:before-swap', stopViewer);
+</script>

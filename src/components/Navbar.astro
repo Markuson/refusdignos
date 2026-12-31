@@ -1,6 +1,6 @@
 ---
 // Component: Navbar.astro
-// Description: Responsive navigation bar with glass effect and hide-on-scroll animation
+// Description: Fixed header with the main links and, on narrow screens, a menu
 
 const currentPath = Astro.url.pathname;
 
@@ -21,189 +21,204 @@ function isActive(href: string) {
 }
 ---
 
-<nav
-  id="main-navbar"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out navbar-solid"
-  aria-label="Main navigation"
->
-  <div class="container mx-auto flex items-center justify-between py-3 pl-4 pr-2">
-    <!-- Logo -->
-    <a
-      href="/"
-      class="flex items-center transition-opacity hover:opacity-80 -my-1"
-      aria-label="RefugiosLibresDignos - Ir a inicio"
-    >
-      <img
-        src="/logo.webp"
-        alt="RefugiosLibresDignos"
-        class="h-10 md:h-12 w-auto"
-      />
+<header id="site-header" class="site-header">
+  <div class="bar">
+    <a href="/" aria-label="RefugiosLibresDignos - Ir a inicio">
+      <img src="/logo.webp" alt="RefugiosLibresDignos" class="logo" />
     </a>
 
-    <!-- Desktop Navigation -->
-    <ul class="hidden md:flex space-x-2 ml-auto mr-0">
-      {
-        navLinks.map(({ href, label }) => (
-          <li>
-            <a
-              href={href}
-              class:list={[
-                'transition-colors focus:outline-none focus:ring-2 rounded px-3 py-1.5 text-sm',
-                isActive(href)
-                  ? 'font-semibold'
-                  : '',
-              ]}
-              style={
-                isActive(href)
-                  ? 'color: #E78A33; background-color: rgba(231, 138, 51, 0.1);'
-                  : 'color: #284c3e;'
-              }
-              onmouseover={!isActive(href) ? "this.style.color='#648D21'" : ''}
-              onmouseout={!isActive(href) ? "this.style.color='#284c3e'" : ''}
-              onfocus="this.style.outlineColor='#E78A33'"
-              aria-current={isActive(href) ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <nav class="main-nav" aria-label="Principal">
+      <ul>
+        {
+          navLinks.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-    <!-- Mobile Menu Button -->
     <button
+      type="button"
       id="mobile-menu-button"
-      class="md:hidden p-2 rounded focus:outline-none focus:ring-2"
-      style="color: #284c3e;"
-      onfocus="this.style.outlineColor='#E78A33'"
-      aria-label="Toggle mobile menu"
+      class="menu-button"
+      aria-label="Menú"
       aria-expanded="false"
+      aria-controls="mobile-menu"
     >
       <svg
-        class="w-6 h-6"
+        aria-hidden="true"
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
+        stroke-width="1.8"
+        stroke-linecap="round"
       >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M4 6h16M4 12h16M4 18h16"></path>
+        <path class="icon-open" d="M3 6h18M3 12h18M3 18h18"></path>
+        <path class="icon-close" d="M5 5l14 14M19 5L5 19"></path>
       </svg>
     </button>
   </div>
 
-  <!-- Mobile Menu (Hidden by default) -->
-  <div
-    id="mobile-menu"
-    class="hidden md:hidden border-t"
-    style="border-color: rgba(40, 76, 62, 0.2);"
-  >
-    <ul class="flex flex-col space-y-2 p-4">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Principal" hidden>
+    <ul>
       {
         navLinks.map(({ href, label }) => (
           <li>
-            <a
-              href={href}
-              class:list={[
-                'block px-4 py-2 rounded transition-colors focus:outline-none focus:ring-2',
-                isActive(href) ? 'font-bold' : '',
-              ]}
-              style={
-                isActive(href)
-                  ? 'color: white; background-color: #E78A33;'
-                  : 'color: #284c3e;'
-              }
-              onmouseover={!isActive(href) ? "this.style.backgroundColor='rgba(100, 141, 33, 0.1)'" : ''}
-              onmouseout={!isActive(href) ? "this.style.backgroundColor='transparent'" : ''}
-              onfocus="this.style.outlineColor='#E78A33'"
-              aria-current={isActive(href) ? 'page' : undefined}
-            >
+            <a href={href} aria-current={isActive(href) ? 'page' : undefined}>
               {label}
             </a>
           </li>
         ))
       }
     </ul>
-  </div>
-</nav>
+  </nav>
+</header>
 
 <style>
-  #main-navbar {
-    transform-style: preserve-3d;
-    perspective: 1000px;
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    background: var(--color-background-light);
   }
 
-  .navbar-solid {
-    background: white;
-    box-shadow: none;
-    transform: translateZ(0);
+  .site-header::after {
+    content: '';
+    display: block;
+    height: var(--stripes-height);
+    background: var(--stripes);
   }
 
-  .navbar-glass {
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-    transform: translateZ(8px);
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: calc(var(--header-height) - var(--stripes-height));
+    padding: 0 16px;
+  }
+
+  .logo {
+    width: auto;
+    height: 66px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: 6px;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 7px 12px;
+    border: 2.5px solid transparent;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .main-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .main-nav a[aria-current] {
+    border-color: var(--color-terracotta);
+    border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+    text-decoration: none;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+  }
+
+  .menu-button[aria-expanded='false'] .icon-close,
+  .menu-button[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .mobile-menu {
+    max-height: calc(100dvh - var(--header-height));
+    padding: 0 16px 14px;
+    overflow-y: auto;
+  }
+
+  .mobile-menu li {
+    border-top: 1px solid #284c3e2e;
+  }
+
+  .mobile-menu a {
+    display: block;
+    padding: 12px 4px;
+    font-size: 22px;
+    outline-offset: -3px;
+  }
+
+  .mobile-menu a[aria-current] {
+    color: var(--color-terracotta-dark);
+  }
+
+  /* Same breakpoint as --header-height in global.css. */
+  @media (min-width: 860px) {
+    .bar {
+      padding: 0 28px;
+    }
+
+    .main-nav {
+      display: block;
+    }
+
+    .menu-button,
+    .mobile-menu {
+      display: none;
+    }
   }
 </style>
 
 <script>
-  function initNavbar() {
-    // Mobile menu toggle
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (mobileMenuButton && mobileMenu) {
-      mobileMenuButton.addEventListener('click', () => {
-        const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
-        mobileMenuButton.setAttribute('aria-expanded', (!isExpanded).toString());
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      // Close mobile menu when clicking on a link
-      const mobileLinks = mobileMenu.querySelectorAll('a');
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          mobileMenuButton.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    // Toggle glass effect on scroll
-    let ticking = false;
-    const navbar = document.getElementById('main-navbar');
-    const scrollThreshold = 10;
-
-    function updateNavbar() {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > scrollThreshold) {
-        navbar?.classList.remove('navbar-solid');
-        navbar?.classList.add('navbar-glass');
-      } else {
-        navbar?.classList.remove('navbar-glass');
-        navbar?.classList.add('navbar-solid');
-      }
-
-      ticking = false;
-    }
-
-    // Initial check on page load
-    updateNavbar();
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateNavbar);
-        ticking = true;
-      }
-    });
+  function setMenuOpen(open: boolean) {
+    document.getElementById('mobile-menu-button')?.setAttribute('aria-expanded', String(open));
+    document.getElementById('mobile-menu')?.toggleAttribute('hidden', !open);
   }
 
-  // Initialize on page load and after Astro view transitions
-  document.addEventListener('astro:page-load', initNavbar);
+  document.addEventListener('astro:page-load', () => {
+    const header = document.getElementById('site-header');
+    const button = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+
+    button?.addEventListener('click', () => {
+      setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    // The open menu covers the page, so it closes when focus moves on to it.
+    header?.addEventListener('focusout', ({ relatedTarget }) => {
+      if (relatedTarget instanceof Node && !header.contains(relatedTarget)) setMenuOpen(false);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const button = document.getElementById('mobile-menu-button');
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      button.focus();
+    }
+  });
 </script>

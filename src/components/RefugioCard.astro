@@ -1,0 +1,179 @@
+---
+// Component: RefugioCard.astro
+// Description: Linked card of a refuge. Its photo ends in a mountain ridge that
+// varies with the position of the card in the list.
+
+import type { CollectionEntry } from 'astro:content';
+import Altitude from '../assets/icons/Altitude.svg';
+import Capacity from '../assets/icons/Capacity.svg';
+import Location from '../assets/icons/Location.svg';
+import Peak1 from '../assets/peaks/peak-1.svg';
+import Peak2 from '../assets/peaks/peak-2.svg';
+import Peak3 from '../assets/peaks/peak-3.svg';
+import Peak4 from '../assets/peaks/peak-4.svg';
+import Peak5 from '../assets/peaks/peak-5.svg';
+import { buildCloudinarySrcSet, buildCloudinaryUrl } from '../lib/cloudinary';
+import { formatAltitude, knownValue } from '../lib/refugio';
+
+interface Props {
+  refugio: CollectionEntry<'refugios'>;
+  position: number;
+}
+
+const CARD_WIDTHS = [400, 600];
+const CARD_SIZES = '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw';
+const peaks = [Peak1, Peak2, Peak3, Peak4, Peak5];
+
+const { refugio, position } = Astro.props;
+const { title, ubicacion, descripcionCorta, imagenes } = refugio.data;
+const [photo] = imagenes;
+const altitud = knownValue(refugio.data.altitud);
+const capacidad = knownValue(refugio.data.capacidad);
+const Peak = peaks[position % peaks.length];
+---
+
+<a href={`/refugios/${refugio.slug}`} class="card refugio-card">
+  <article>
+    <div class="photo">
+      <img
+        src={buildCloudinaryUrl(photo.publicId, 'w_600,f_auto,q_auto')}
+        srcset={buildCloudinarySrcSet(photo.publicId, CARD_WIDTHS)}
+        sizes={CARD_SIZES}
+        width="600"
+        height="450"
+        alt={photo.alt}
+        loading="lazy"
+        transition:name={`refugio-image-${refugio.slug}`}
+      />
+      <Peak class="peak" aria-hidden="true" />
+    </div>
+
+    <div class="body">
+      <h2 transition:name={`refugio-title-${refugio.slug}`}>{title}</h2>
+      <p class="location">
+        <Location class="icon" aria-hidden="true" />
+        <span>{ubicacion}</span>
+      </p>
+      {
+        (altitud || capacidad) && (
+          <div class="data">
+            {altitud && (
+              <span>
+                <Altitude class="icon" aria-hidden="true" />
+                {formatAltitude(altitud)}
+              </span>
+            )}
+            {capacidad && (
+              <span>
+                <Capacity class="icon" aria-hidden="true" />
+                {capacidad}
+              </span>
+            )}
+          </div>
+        )
+      }
+      <p class="description">{descripcionCorta}</p>
+    </div>
+  </article>
+</a>
+
+<style>
+  .refugio-card {
+    padding: 0;
+  }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.03);
+    transition: transform 0.6s;
+  }
+
+  @media (hover: hover) {
+    .refugio-card:is(:hover, :focus-visible) .photo img {
+      transform: scale(1.07);
+    }
+  }
+
+  .peak {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 58px;
+    color: var(--color-card);
+  }
+
+  .body {
+    padding: 10px 22px 32px;
+  }
+
+  h2 {
+    font-size: 27px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .location {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 12px;
+    color: #4a6a17;
+    font-size: 16px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-bottom: 14px;
+    padding: 10px 0;
+    border: solid #284c3e2e;
+    border-width: 1px 0;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .data span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .data .icon {
+    color: var(--color-terracotta);
+  }
+
+  .description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: 17px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 768px) {
+    .body {
+      padding: 12px 26px 36px;
+    }
+  }
+</style>

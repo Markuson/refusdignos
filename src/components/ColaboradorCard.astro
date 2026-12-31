@@ -1,0 +1,94 @@
+---
+// Component: ColaboradorCard.astro
+// Description: Linked card of a sponsor or collaborator: logo, name, type and description.
+
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  colaborador: CollectionEntry<'colaboradores'>;
+}
+
+// White logo files, darkened to be legible on the card.
+const WHITE_LOGOS = [
+  'https://www.julianmairal.es/wp-content/uploads/2024/07/logo-blanco-julian-mairal.png',
+];
+
+const { nombre, categoria, tipo, descripcion, logo, url } = Astro.props.colaborador.data;
+---
+
+<a href={url} target="_blank" rel="noopener noreferrer" class="card colaborador-card">
+  <div class="logo">
+    {
+      logo ? (
+        <img
+          src={logo}
+          alt={`Logo de ${nombre}`}
+          class:list={{ darkened: WHITE_LOGOS.includes(logo) }}
+        />
+      ) : (
+        <span class="placeholder">Logo</span>
+      )
+    }
+  </div>
+  <h3>{nombre}</h3>
+  <p class="type">{categoria === 'patrocinador' ? 'Patrocinador' : tipo}</p>
+  <p class="description">{descripcion}</p>
+</a>
+
+<style>
+  .colaborador-card {
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 130px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #284c3e2e;
+  }
+
+  /* `multiply` hides the white background of a logo. */
+  .logo img {
+    max-width: min(220px, 100%);
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .logo .darkened {
+    filter: brightness(0);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 100px;
+    border: 1.5px dashed #a48f5e;
+    color: #6b5a2f;
+    font-size: 16px;
+  }
+
+  h3 {
+    font-size: 27px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .type {
+    margin: 6px 0 12px;
+    color: var(--color-terracotta-dark);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .description {
+    font-size: 17px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+</style>

@@ -64,9 +64,7 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Font Preloading -->
-    <link rel="preload" href="/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- View Transitions -->
     <ViewTransitions />
@@ -81,7 +79,7 @@ const structuredData = {
     <Navbar />
 
     <!-- Main Content -->
-    <main id="main-content" class="flex-grow" style="margin-top: 64px;">
+    <main id="main-content" class="flex-grow">
       <slot />
     </main>
 
@@ -95,5 +93,15 @@ const structuredData = {
   html,
   body {
     height: 100%;
+  }
+
+  /* The header is fixed. */
+  #main-content {
+    margin-top: var(--header-height);
+  }
+
+  /* The footer ridge overlaps the end of the last section. */
+  #main-content > section:last-of-type {
+    padding-bottom: var(--section-space-bottom);
   }
 </style>

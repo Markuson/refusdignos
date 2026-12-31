@@ -3,12 +3,18 @@
 // Description: Contact form and social media links
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstagramIcon from '../assets/icons/Instagram.svg';
-import FacebookIcon from '../assets/icons/Facebook.svg';
-import TikTokIcon from '../assets/icons/TikTok.svg';
+import FormMessage from '../components/FormMessage.astro';
+import Section from '../components/Section.astro';
+import Envelope from '../assets/icons/Envelope.svg';
 import { WEB3FORMS_ACCESS_KEY } from '../config/constants';
 import globalSettings from '../content/global-settings/index.json';
 import contactoPage from '../content/contacto-page/index.json';
+
+const socialLinks = [
+  { platform: 'Instagram', url: globalSettings.instagramUrl },
+  { platform: 'Facebook', url: globalSettings.facebookUrl },
+  { platform: 'TikTok', url: globalSettings.tiktokUrl },
+];
 ---
 
 <BaseLayout
@@ -16,196 +22,237 @@ import contactoPage from '../content/contacto-page/index.json';
   description="Ponte en contacto con RefugiosLibresDignos para colaborar, consultas o más información sobre nuestros refugios."
 >
   <!-- Hero Section -->
-  <section class="bg-background-dark text-forest-green" style="padding-top: 120px; padding-bottom: 80px;">
-    <div class="container mx-auto px-4 text-center">
-      <div class="max-w-3xl mx-auto">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in-up">{contactoPage.heroTitle}</h1>
-        <p class="text-xl md:text-2xl fade-in-up">
-          {contactoPage.heroSubtitle}
-        </p>
-      </div>
-    </div>
-  </section>
+  <Section tone="tan">
+    <h1 class="heading-1 fade-in-up">{contactoPage.heroTitle}</h1>
+    <p class="intro fade-in-up">{contactoPage.heroSubtitle}</p>
+  </Section>
 
   <!-- Contact Section -->
-  <section class="py-16 bg-background-light">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        <!-- Social Media & Info -->
-        <div>
-          <h2 class="text-2xl font-bold text-forest-green mb-6">Síguenos</h2>
-          <div class="space-y-4 mb-8">
-            <a
-              href={globalSettings.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center space-x-3 text-forest-green hover:text-sunrise-orange transition-colors group"
-            >
-              <div class="w-10 h-10 bg-forest-green group-hover:bg-lime-green text-white rounded-full flex items-center justify-center transition-colors">
-                <InstagramIcon class="w-5 h-5 fill-current" />
-              </div>
-              <span class="font-semibold">Instagram</span>
-            </a>
-            <a
-              href={globalSettings.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center space-x-3 text-forest-green hover:text-sunrise-orange transition-colors group"
-            >
-              <div class="w-10 h-10 bg-forest-green group-hover:bg-lime-green text-white rounded-full flex items-center justify-center transition-colors">
-                <FacebookIcon class="w-5 h-5 fill-current" />
-              </div>
-              <span class="font-semibold">Facebook</span>
-            </a>
-            <a
-              href={globalSettings.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center space-x-3 text-forest-green hover:text-sunrise-orange transition-colors group"
-            >
-              <div class="w-10 h-10 bg-forest-green group-hover:bg-lime-green text-white rounded-full flex items-center justify-center transition-colors">
-                <TikTokIcon class="w-5 h-5 fill-current" />
-              </div>
-              <span class="font-semibold">TikTok</span>
-            </a>
-          </div>
+  <Section tone="paper" ridge={1}>
+    <div class="columns">
+      <!-- Social Media & Info -->
+      <div>
+        <h2 class="heading-2 heading-start column-heading">Síguenos</h2>
+        <ul class="social">
+          {
+            socialLinks.map(({ platform, url }) => (
+              <li>
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  {platform}
+                  <span class="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
 
-          <div class="bg-tan/30 p-6 rounded-lg">
-            <h3 class="text-lg font-semibold text-forest-green mb-3">Email</h3>
-            <a
-              href={`mailto:${globalSettings.contactEmail}`}
-              class="text-sunrise-orange hover:underline"
-            >
-              {globalSettings.contactEmail}
-            </a>
-          </div>
+        <div class="card card-secondary">
+          <h3 class="email-title"><Envelope class="envelope" aria-hidden="true" /> Email</h3>
+          <a href={`mailto:${globalSettings.contactEmail}`} class="email">
+            {globalSettings.contactEmail}
+          </a>
         </div>
+      </div>
 
-        <!-- Contact Form -->
-        <div>
-          <h2 class="text-2xl font-bold text-forest-green mb-6">Envíanos un mensaje</h2>
-          <!-- Success Message (hidden by default) -->
-          <div id="success-message" class="hidden bg-lime-green/10 border-2 border-lime-green text-forest-green p-4 rounded-lg mb-6">
-            <div class="flex items-start">
-              <svg class="w-6 h-6 text-lime-green mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              <div>
-                <h3 class="font-bold mb-1">¡Mensaje enviado con éxito!</h3>
-                <p class="text-sm">Gracias por contactarnos. Te responderemos lo antes posible.</p>
-              </div>
-            </div>
+      <!-- Contact Form -->
+      <div>
+        <h2 class="heading-2 heading-start column-heading">Envíanos un mensaje</h2>
+        <FormMessage id="success-message" type="success" title="¡Mensaje enviado con éxito!">
+          Gracias por contactarnos. Te responderemos lo antes posible.
+        </FormMessage>
+        <FormMessage
+          id="error-message"
+          type="error"
+          title="Error al enviar el mensaje"
+          textId="error-text"
+        >
+          Hubo un problema. Por favor, inténtalo de nuevo o contáctanos por email.
+        </FormMessage>
+
+        <form
+          id="contact-form"
+          class="card"
+          method="POST"
+          action="https://api.web3forms.com/submit"
+        >
+          <!-- Web3Forms Configuration -->
+          <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+          <input type="hidden" name="subject" value="Nueva consulta web" />
+          <input type="hidden" name="from_name" value="RefugiosLibresDignos Website" />
+
+          <div class="field">
+            <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" />
           </div>
 
-          <!-- Error Message (hidden by default) -->
-          <div id="error-message" class="hidden bg-sunrise-orange/10 border-2 border-sunrise-orange text-forest-green p-4 rounded-lg mb-6">
-            <div class="flex items-start">
-              <svg class="w-6 h-6 text-sunrise-orange mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              <div>
-                <h3 class="font-bold mb-1">Error al enviar el mensaje</h3>
-                <p class="text-sm" id="error-text">Hubo un problema. Por favor, inténtalo de nuevo o contáctanos por email.</p>
-              </div>
-            </div>
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com" />
           </div>
 
-          <form id="contact-form" class="space-y-4" method="POST" action="https://api.web3forms.com/submit">
-            <!-- Web3Forms Access Key -->
-            <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+          <div class="field">
+            <label for="mensaje">Mensaje <span aria-hidden="true">*</span></label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              required
+              rows="6"
+              placeholder="Escribe tu mensaje aquí..."></textarea>
+          </div>
 
-            <!-- Additional Web3Forms Configuration -->
-            <input type="hidden" name="subject" value="Nueva consulta web" />
-            <input type="hidden" name="from_name" value="RefugiosLibresDignos Website" />
+          <!-- Honeypot Field (hidden for spam protection) -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
 
-            <!-- Name Field -->
-            <div>
-              <label for="nombre" class="block text-sm font-semibold text-forest-green mb-2">
-                Nombre <span class="text-sunrise-orange">*</span>
-              </label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                required
-                class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                placeholder="Tu nombre"
-              />
-            </div>
+          <button type="submit" id="submit-btn" class="btn btn-secondary form-submit">
+            <span id="btn-text">Enviar Mensaje</span>
+            <span id="btn-loading" class="hidden">Enviando...</span>
+          </button>
 
-            <!-- Email Field -->
-            <div>
-              <label for="email" class="block text-sm font-semibold text-forest-green mb-2">
-                Email <span class="text-sunrise-orange">*</span>
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange"
-                placeholder="tu@email.com"
-              />
-            </div>
-
-            <!-- Message Field -->
-            <div>
-              <label for="mensaje" class="block text-sm font-semibold text-forest-green mb-2">
-                Mensaje <span class="text-sunrise-orange">*</span>
-              </label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                required
-                rows="6"
-                class="w-full px-4 py-2 border border-off-white rounded focus:outline-none focus:ring-2 focus:ring-sunrise-orange resize-none"
-                placeholder="Escribe tu mensaje aquí..."
-              ></textarea>
-            </div>
-
-            <!-- Honeypot Field (hidden for spam protection) -->
-            <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
-
-            <!-- Submit Button -->
-            <button type="submit" id="submit-btn" class="btn btn-primary w-full">
-              <span id="btn-text">Enviar Mensaje</span>
-              <span id="btn-loading" class="hidden">Enviando...</span>
-            </button>
-          </form>
-
-          <p class="text-sm text-forest-green/70 mt-4">
+          <p class="form-note">
             * Campos requeridos. Nos pondremos en contacto contigo lo antes posible.
           </p>
-        </div>
+        </form>
       </div>
     </div>
-  </section>
+  </Section>
 
   <!-- Info Section -->
-  <section class="py-16 bg-tan/30">
-    <div class="container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-2xl font-bold text-forest-green mb-6">
-          {contactoPage.infoSectionTitle}
-        </h2>
-        <p class="text-lg text-forest-green/90 mb-6">
-          {contactoPage.infoSectionText}
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/refugios" class="btn btn-primary">
-            Ver Refugios
-          </a>
-          <a href="/proyecto" class="btn btn-primary">
-            Nuestro Proyecto
-          </a>
-        </div>
-      </div>
+  <Section tone="green" ridge={2}>
+    <h2 class="heading-2">{contactoPage.infoSectionTitle}</h2>
+    <p class="text">{contactoPage.infoSectionText}</p>
+    <div class="actions">
+      <a href="/refugios" class="btn btn-secondary">Ver Refugios</a>
+      <a href="/proyecto" class="btn btn-secondary">Nuestro Proyecto</a>
     </div>
-  </section>
+  </Section>
 </BaseLayout>
+
+<style>
+  .heading-1,
+  .heading-2,
+  .intro,
+  .text {
+    text-align: center;
+  }
+
+  .heading-1 {
+    margin-bottom: 22px;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    margin-bottom: 30px;
+  }
+
+  .column-heading {
+    margin-bottom: 26px;
+    font-size: 32px;
+    text-align: left;
+  }
+
+  .column-heading::after {
+    width: 120px;
+  }
+
+  .intro,
+  .text {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-wrap: balance;
+  }
+
+  .intro {
+    font-size: 19px;
+  }
+
+  .actions {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px 26px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 50px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .social {
+    margin-bottom: 34px;
+  }
+
+  .social a {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 2px;
+    border-bottom: 1px solid #284c3e4d;
+    font-size: 22px;
+  }
+
+  .arrow {
+    color: var(--color-terracotta);
+    transition: transform 0.2s;
+  }
+
+  .social a:is(:hover, :focus-visible) .arrow {
+    transform: translateX(5px);
+  }
+
+  .email-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 1.6;
+  }
+
+  .envelope {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .email {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .email:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (min-width: 768px) {
+    .column-heading {
+      font-size: 38px;
+    }
+
+    .intro {
+      font-size: 22px;
+    }
+
+    .actions {
+      flex-flow: row wrap;
+    }
+
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 34px 30px;
+    }
+  }
+</style>
 
 <script>
   function initContactForm() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const form = document.getElementById('contact-form') as HTMLFormElement;
     const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
     const btnText = document.getElementById('btn-text') as HTMLSpanElement;
@@ -258,7 +305,7 @@ import contactoPage from '../content/contacto-page/index.json';
           if (response.ok) {
             successMessage?.classList.remove('hidden');
             form.reset();
-            successMessage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            successMessage?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
           } else {
             const data = await response.json();
             showError(data.error || 'Hubo un problema al enviar el mensaje.');
@@ -276,7 +323,7 @@ import contactoPage from '../content/contacto-page/index.json';
     function showError(message: string) {
       if (errorText) errorText.textContent = message;
       errorMessage?.classList.remove('hidden');
-      errorMessage?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      errorMessage?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'nearest' });
     }
   }
 
