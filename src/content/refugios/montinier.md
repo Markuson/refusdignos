@@ -2,6 +2,9 @@
 title: "Refugio de Montinier"
 ubicacion: "Valle de Pineta, Bielsa, Sobrarbe, Huesca"
 altitud: "1670m"
+localizacion:
+  lat: 42.61815
+  lng: 0.19032
 
 descripcionCorta: "Caseta libre y sin guarda en la subida al Portiello de Tella, a unas 2 horas de Bielsa por el GR 19.1. Ideal para montañeros autosuficientes que buscan tranquilidad."
 

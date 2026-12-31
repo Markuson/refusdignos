@@ -3,6 +3,9 @@ title: "Refugio La Larri"
 ubicacion: "Valle de Pineta, Pirineo Aragonés, España"
 altitud: "1580m"
 capacidad: "15-20 personas"
+localizacion:
+  lat: 42.68643
+  lng: 0.08474
 
 descripcionCorta: "Cabaña de montaña libre y sin guarda en los Llanos de La Larri. Con chimenea y espacio interior limpio, accesible en 40 minutos desde el aparcamiento de Pineta."
 

@@ -3,6 +3,9 @@ title: "Refugio de La Estiva"
 ubicacion: "Valle de Pineta, Pirineo Aragonés, España"
 altitud: "2070m"
 capacidad: "15-20 personas"
+localizacion:
+  lat: 42.6836
+  lng: 0.10671
 
 descripcionCorta: "Refugio en el Valle de Pineta con espectaculares vistas al Monte Perdido. Chimenea funcional, leña disponible y fuente cercana a 150 metros."
 

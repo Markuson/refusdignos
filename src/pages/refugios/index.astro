@@ -4,6 +4,7 @@
 
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RefugeMap from '../../components/RefugeMap.astro';
 import RefugioCard from '../../components/RefugioCard.astro';
 import Section from '../../components/Section.astro';
 
@@ -25,6 +26,7 @@ const refugios = allRefugios.filter((refugio) => refugio.data.imagenes.length > 
   <Section tone="tan">
     <h1 class="heading-1 fade-in-up">Nuestros Refugios</h1>
     <p class="intro fade-in-up">Proyectos de rehabilitación de refugios libres</p>
+    <RefugeMap refugios={refugios} />
   </Section>
 
   <!-- Refuges Grid -->

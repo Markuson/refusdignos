@@ -3,6 +3,9 @@ title: "Refugio Es Plans"
 ubicacion: "Valle de Chistau, Pirineo Aragonés, España"
 altitud: "1560m"
 capacidad: "20-25 personas"
+localizacion:
+  lat: 42.65876
+  lng: 0.36963
 
 descripcionCorta: "Refugio de montaña en el Valle de Chistau. Con capacidad para 20-25 personas, chimenea y zona de cocina-comedor. Punto estratégico para ascensiones a Posets, Bachimala y Eriste."
 

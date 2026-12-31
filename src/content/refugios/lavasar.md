@@ -3,6 +3,9 @@ title: "Refugio Lavasar"
 ubicacion: "Valle de Plan, Sobrarbe, Huesca, Aragón, España"
 altitud: "1928m"
 capacidad: "6-10 personas"
+localizacion:
+  lat: 42.55593
+  lng: 0.31469
 
 descripcionCorta: "Cabaña de montaña en el Valle de Plan. Punto de partida para rutas hacia el Ibón de Plan y el Macizo de Cotiella. Accesible desde Saravillo por pista forestal."
 

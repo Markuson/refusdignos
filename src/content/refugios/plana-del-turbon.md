@@ -2,6 +2,9 @@
 title: "Refugio de la Plana del Turbón"
 ubicacion: "Macizo del Turbón, entre Campo y Vilas del Turbón, Ribagorza, Huesca"
 altitud: "2010m"
+localizacion:
+  lat: 42.41529
+  lng: 0.48905
 
 descripcionCorta: "Refugio libre en la parte alta del macizo del Turbón, entre los ríos Isábena y Ésera, a poco más de media hora a pie de la cima del Turbón (2.492m)."
 

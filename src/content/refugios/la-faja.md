@@ -2,6 +2,9 @@
 title: "Refugio de la Faja"
 ubicacion: "Linás de Broto, Sobrarbe, Huesca"
 altitud: "1640m"
+localizacion:
+  lat: 42.65764
+  lng: -0.17923
 
 descripcionCorta: "Refugio libre en el barranco de Sorrosal, accesible en 1h30-2h a pie desde Linás de Broto. Reconstruido casi por completo, con el interior recubierto de madera."
 

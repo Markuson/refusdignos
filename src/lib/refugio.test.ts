@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatAltitude, knownValue } from './refugio';
+import { formatAltitude, knownValue, mapPosition } from './refugio';
 
 describe('knownValue', () => {
   it('returns the value when there is one', () => {
@@ -25,6 +25,23 @@ describe('formatAltitude', () => {
     'leaves %j unchanged',
     (altitude) => {
       expect(formatAltitude(altitude)).toBe(altitude);
+    }
+  );
+});
+
+describe('mapPosition', () => {
+  it.each([
+    { lat: 42.65876, lng: 0.36963 },
+    { lat: 0, lng: 0.36963 },
+    { lat: 42.65876, lng: 0 },
+  ])('keeps %j', (stored) => {
+    expect(mapPosition(stored)).toEqual(stored);
+  });
+
+  it.each([undefined, null, {}, { lat: 42.65876 }, { lng: 0 }, { lat: null, lng: 0.36963 }])(
+    'has no position for %j',
+    (stored) => {
+      expect(mapPosition(stored)).toBeUndefined();
     }
   );
 });
