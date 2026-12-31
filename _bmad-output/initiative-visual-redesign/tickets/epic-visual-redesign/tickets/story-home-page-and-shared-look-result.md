@@ -85,7 +85,7 @@ deferred:
 - `src/assets/icons/*.svg` -- pattern for importing SVG files as Astro components. `contacto.astro` still uses them.
 - `src/lib/cloudinary.test.ts` -- pattern for Vitest tests beside the code.
 - `mockups/contour.webp`, `mockups/contour-light.webp` and the five `.edge` paths in `home-web.html` -- assets to copy.
-- Outside the repo, `/tmp/claude-1000/s/220314500680/scratchpad/`: `baseline-site/` (static build before the change) and `pw/` (playwright-core with a working launch example in `t.mjs`).
+- Outside the repo, `scratch folder`: `baseline-site/` (static build before the change) and `pw/` (playwright-core with a working launch example in `t.mjs`).
 
 ## Tasks & Acceptance
 

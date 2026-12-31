@@ -3,6 +3,7 @@ type: initiative
 title: "The public website has its own mountain character"
 sources: ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
 companions: []
+status: done
 risk: medium
 ---
 
@@ -33,3 +34,7 @@ Visitors recognise a site about mountain refuges, with everything it offered bef
 ## References
 
 - epic — _bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/epic-visual-redesign.md
+
+## Notes
+
+- Decision: 2026-12-31, the owner closed the initiative with the work built and in review. The merge and the release to `main` follow the owner's release checklist.

@@ -7,6 +7,7 @@ invariants: ["INV-1", "INV-2", "INV-3", "INV-4"]
 sources: ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
 companions: ["_bmad-output/initiative-visual-redesign/tickets/epic-visual-redesign/DESIGN.md"]
 refined: true
+status: done
 risk: medium
 ---
 
@@ -92,3 +93,4 @@ Visitors see a site with its own mountain character, with every section, text an
 - Assumption: the redesign reaches `main` in one go after story 4, so visitors never see a half-changed site. Changes the client saves in `main` meanwhile are brought into `dev` first.
 - Assumption: the header stays fixed while scrolling, with a solid background instead of the glass effect.
 - Parked: content to correct with the client: Proyecto says 15 refuges and there are 17; La Estiva reads "entre 2.070 metros"; the alt text and SEO of Cabimonteros place it in the Pyrenees, and it is in La Rioja; its main photo is an unfinished interior.
+- Decision: 2026-12-31, the owner closed the epic with the real form messages still to be sent. That check is on the owner's release checklist and comes before `main`.

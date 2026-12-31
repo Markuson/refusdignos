@@ -74,7 +74,7 @@ deferred: []
 - `src/layouts/BaseLayout.astro` -- `main` already clears the fixed header and gives the last `section` room for the footer ridge.
 - `src/content/refugios/*.md` -- all have altitude; 10 lack capacity; `descripcionLarga` is plain text with blank lines between paragraphs.
 - `mockups/` (next to DESIGN.md) `refuge-list-*`, `refuge-detail-*`, `enlarged-photo-*` -- CSS classes: `.card`, `.rc`, `.ph`, `.peak`, `.bd`, `.loc`, `.data`, `.desc`, `.crumb`, `.facts`, `.gal`, `.pic`, `.prose`, `.brin`, `.visor`. Later rules override earlier ones. Icon paths are inline. `refuge-list-web.html` holds nine `.peak` shapes.
-- Outside the repo, `/tmp/claude-1000/s/220314500680/scratchpad/pw/`: `lib.mjs` (static server and headless Chromium launch) and `verify.mjs` (story 1.1 checks). Read only: write new scripts in your own scratchpad.
+- Outside the repo, `pw/`: `lib.mjs` (static server and headless Chromium launch) and `verify.mjs` (story 1.1 checks). Read only: write new scripts in your own scratchpad.
 
 ## Tasks & Acceptance
 

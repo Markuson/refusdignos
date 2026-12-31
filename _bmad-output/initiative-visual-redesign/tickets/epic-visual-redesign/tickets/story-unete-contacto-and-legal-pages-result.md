@@ -3,7 +3,7 @@ title: 'Únete, Contacto and legal pages'
 type: feature
 ticket: '4'
 created: '2026-12-31'
-status: blocked
+status: done
 baseline_revision: 'abdd83b30f0f66cc869e8b95664a101bad04ae8a'
 route: full
 route_source: auto
@@ -26,8 +26,6 @@ operator_actions:
   - "Send one real message from the membership form on /unete of the deployed preview and confirm that the email arrives."
   - "Send one real message from the contact form on /contacto of the deployed preview and confirm that the email arrives."
   - "Review the whole site on the deployed preview before it goes to main."
-blocked_at: "2026-12-31"
-blocked_reason: "awaiting operator: Send one real message from the membership form on /unete of the deployed preview and confirm that the email arrives.; Send one real message from the contact form on /contacto of the deployed preview and confirm that the email arrives.; Review the whole site on the deployed preview before it goes to main."
 ---
 
 <intent-contract>
@@ -86,7 +84,7 @@ blocked_reason: "awaiting operator: Send one real message from the membership fo
 - `src/assets/icons/` -- `Check.svg` exists; `Instagram.svg`, `Facebook.svg` and `TikTok.svg` are used only by Contacto. Envelope and copy shapes: `contacto-web.html` and the current `BankDetails.astro`.
 - `src/pages/legal/*.astro` -- already carry the shared look. The `prose` classes do nothing: no typography plugin. Their `h2` have body size.
 - `src/config/constants.ts`, `src/content/{unete-page,contacto-page,global-settings}/index.json` -- read only.
-- Outside the repo, read only: `/tmp/claude-1000/s/220314500680/scratchpad/baseline-site/` (static build of `dev` where the epic started) and its `pw/lib.mjs` (static server and headless Chromium launch, with playwright-core in `pw/node_modules`). Write new scripts in your own scratchpad. Full Chromium: `~/.cache/ms-playwright/chromium-1260/`.
+- Outside the repo, read only: `baseline-site/` (static build of `dev` where the epic started) and its `pw/lib.mjs` (static server and headless Chromium launch, with playwright-core in `pw/node_modules`). Write new scripts in your own scratchpad. Full Chromium: `~/.cache/ms-playwright/chromium-1260/`.
 
 ## Tasks & Acceptance
 

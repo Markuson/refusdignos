@@ -4,4 +4,5 @@ location: src/pages/contacto.astro:77, src/pages/unete.astro:179, src/pages/refu
 source_spec: `tickets/epic-visual-redesign/tickets/story-home-page-and-shared-look-result.md`
 severity: medium
 reason: `text-sunrise-orange` on the Contacto email link, the form asterisks and the Únete privacy link, and `text-lime-green` on the refuge card location. All of it was there before this change and sits in cards and forms that stories 1.2 and 1.4 rebuild. DESIGN.md gives the replacements: `#994426` for small terracotta text and `#4A6A17` for card locations.
-status: open
+status: done 2026-12-31
+resolution: stories 1.2 and 1.4 replaced both colours with the ones in DESIGN.md.

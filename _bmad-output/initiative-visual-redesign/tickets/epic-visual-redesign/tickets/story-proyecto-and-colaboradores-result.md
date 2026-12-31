@@ -75,7 +75,7 @@ deferred: []
 - `keystatic.config.ts:479` -- the `icono` field; line 254 shows a `fields.select`. Storage is local under `astro dev`. A select rejects a stored value outside its options, so the three current values must change in the same commit.
 - `src/content/colaboradores/*.md` -- read only. Five logos are external URLs. Checked on the card colour: only Julián Mairal's is white; the file named `conpiedra-logo-white.svg` is grey and legible.
 - `src/lib/refugio.ts` and its test -- pattern for small pure functions with Vitest.
-- Outside the repo, `/tmp/claude-1000/s/491631375463/scratchpad/`: `baseline-site/` (static build before this change) and `pw/` (playwright-core; `logos.mjs` is a working launch example).
+- Outside the repo, `scratch folder`: `baseline-site/` (static build before this change) and `pw/` (playwright-core; `logos.mjs` is a working launch example).
 
 ## Tasks & Acceptance
 
