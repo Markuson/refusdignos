@@ -7,7 +7,7 @@
  */
 
 import { useId, useState } from 'react';
-import { coordinateError, parseCoordinate } from '../../lib/coordinate';
+import { coordinateError, parseCoordinate, type Coordinate } from '../../lib/coordinate';
 
 interface CoordinateFieldOptions {
   label: string;
@@ -16,19 +16,20 @@ interface CoordinateFieldOptions {
 }
 
 interface InputProps {
-  value: number | null;
-  onChange: (value: number | null) => void;
+  value: Coordinate;
+  onChange: (value: Coordinate) => void;
   autoFocus: boolean;
   forceValidation: boolean;
 }
 
-function toText(value: number | null): string {
-  return value === null || Number.isNaN(value) ? '' : String(value);
+function toText(value: Coordinate): string {
+  return value === null ? '' : String(value);
 }
 
-function parseStored(value: unknown): number | null {
+/** Keystatic also restores unsaved drafts with it, so an invalid text comes back as it was typed. */
+function parseStored(value: unknown): Coordinate {
   if (value === undefined || value === null) return null;
-  return typeof value === 'number' ? value : NaN;
+  return typeof value === 'number' ? value : String(value);
 }
 
 function CoordinateInput({
@@ -41,7 +42,7 @@ function CoordinateInput({
   const id = useId();
   const [draft, setDraft] = useState(() => toText(value));
   // The form can change the value on its own, for example to discard the changes.
-  const text = Object.is(parseCoordinate(draft), value) ? draft : toText(value);
+  const text = parseCoordinate(draft) === value ? draft : toText(value);
   const error = coordinateError(value, label, max);
 
   return (
@@ -97,11 +98,11 @@ export function coordinateField({ label, max }: CoordinateFieldOptions) {
     kind: 'form' as const,
     formKind: undefined,
     label,
-    defaultValue: (): number | null => null,
+    defaultValue: (): Coordinate => null,
     parse: parseStored,
-    serialize: (value: number | null) => ({ value: value ?? undefined }),
+    serialize: (value: Coordinate) => ({ value: value ?? undefined }),
     // Keystatic blocks the save when `validate` throws.
-    validate(value: number | null): number | null {
+    validate(value: Coordinate): Coordinate {
       const error = coordinateError(value, label, max);
       if (error) throw new Error(error);
       return value;

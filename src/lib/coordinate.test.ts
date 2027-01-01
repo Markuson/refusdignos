@@ -14,9 +14,9 @@ describe('parseCoordinate', () => {
   });
 
   it.each(['42.65876, 0.36963', '42.65876 N', '1e1', '0x10', '1.234.567', '-'])(
-    'rejects %j',
+    'keeps the text %j, which is not one number',
     (text) => {
-      expect(parseCoordinate(text)).toBeNaN();
+      expect(parseCoordinate(text)).toBe(text);
     }
   );
 });
@@ -26,7 +26,7 @@ describe('coordinateError', () => {
     expect(coordinateError(value, 'Latitud', 90)).toBeUndefined();
   });
 
-  it.each([90.00001, -91, NaN])('rejects %j as a latitude', (value) => {
+  it.each([90.00001, -91, '42.65876, 0.36963'])('rejects %j as a latitude', (value) => {
     expect(coordinateError(value, 'Latitud', 90)).toContain('Latitud');
   });
 });

@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { groupPins, spreadGroup, type PinGroup, type Point } from './pin-groups';
+import { groupPins, spreadPins, type PinGroup, type Point } from './pin-groups';
 
 const TILES = 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png';
 const CREDIT =
@@ -13,6 +13,8 @@ const PIN = { width: 54, height: 65 };
 const GROUP_PIN = { width: 62, height: 74 };
 /** Room that a pin takes, with the number of a group. */
 const PIN_ROOM = { width: 70, height: 80 };
+/** Room for the name over a pin that has the keyboard focus. */
+const NAME_ROOM = 48;
 const CARD_WIDTH = 270;
 /** Room for the buttons at the left of an open card. */
 const CARD_LEFT = 64;
@@ -125,12 +127,19 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
       .setContent(card);
     card.querySelector('[data-card-close]')?.addEventListener('click', closeCard);
     popup.openOn(map);
+    // Only opening it moves the map: later, a zoom must not bring back a card out of view.
+    popup.options.autoPan = false;
+    // Leaflet keeps the wheel inside a card, but Ctrl and wheel must zoom the map from there too.
+    if (card.parentElement) {
+      L.DomEvent.off(card.parentElement, 'wheel', L.DomEvent.stopPropagation);
+    }
     open = { refuge, popup };
     markOpenPin();
     card.focus({ preventScroll: true });
   };
 
   const zoomToGroup = (members: Refuge[]) => {
+    map.closePopup();
     const bounds = L.latLngBounds(members.map(({ position }) => position));
     const fit = map.getBoundsZoom(bounds, false, L.point(120, 160));
     // A wide group may fit only at the current zoom, but it must always come closer.
@@ -150,7 +159,7 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
     };
     const isGroup = members.length > 1;
     const { width, height } = isGroup ? GROUP_PIN : PIN;
-    const name = button.querySelector('[data-pin-name]');
+    const name = button.querySelector<HTMLElement>('[data-pin-name]');
     const count = button.querySelector('[data-pin-count]');
     if (name) name.textContent = isGroup ? `${members.length} refugios` : pin.refuges[0].name;
     if (count && isGroup) count.textContent = String(members.length);
@@ -167,9 +176,10 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
     button.addEventListener('dblclick', (event) => event.stopPropagation());
     button.addEventListener('focus', () => {
       if (!button.matches(':focus-visible')) return;
+      const side = Math.max(width, name?.clientWidth ?? 0) / 2;
       map.panInside(pin.position, {
-        paddingTopLeft: [width / 2, height],
-        paddingBottomRight: [width / 2, CREDIT_HEIGHT],
+        paddingTopLeft: [CARD_LEFT + side, height + NAME_ROOM],
+        paddingBottomRight: [side, CREDIT_HEIGHT],
       });
     });
 
@@ -200,10 +210,8 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
       const { x, y } = map.project(refuge.position, zoom);
       return { x, y, refuge };
     });
-    for (const group of groupPins(points, PIN_ROOM)) {
-      const parts = zoom >= MAX_ZOOM ? spreadGroup(group, PIN_ROOM.width) : [group];
-      parts.forEach((part) => addPin(part, zoom));
-    }
+    const groups = zoom >= MAX_ZOOM ? spreadPins(points, PIN_ROOM) : groupPins(points, PIN_ROOM);
+    groups.forEach((group) => addPin(group, zoom));
 
     if (open) {
       const { refuge, popup } = open;
@@ -235,7 +243,8 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
   map.on('zoomend', () => {
     zoomAnimating = false;
   });
-  map.on('zoomend', draw);
+  // Not on `zoomend`: a flight that the visitor interrupts ends without it.
+  map.on('moveend', draw);
 
   zoomIn.addEventListener('click', () => map.zoomIn(1), { signal });
   zoomOut.addEventListener('click', () => map.zoomOut(1), { signal });
@@ -279,7 +288,7 @@ export function setupRefugeMap(frame: HTMLElement): () => void {
 
   return () => {
     controller.abort();
-    map.off('zoomend', draw);
+    map.off('moveend', draw);
     // Stops a flight to a group. `map.stop()` would start another animation.
     map.setView(map.getCenter(), map.getZoom(), { animate: false });
     // An animated zoom cannot be stopped, and it fails if it ends on a removed map.

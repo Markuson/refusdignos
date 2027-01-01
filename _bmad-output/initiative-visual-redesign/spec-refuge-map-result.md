@@ -4,13 +4,13 @@ ticket: ""
 source: "_bmad-output/initiative-visual-redesign/spec-refuge-map.md"
 status: built
 interactive: true
-review: "low (inline)"
+review: "medium"
 baseline_revision: "5b9ddb19e0d209822570753aa642d774ff6ed708"
 ---
 
 # Interactive map of the refuges: result
 
-`pnpm lint`, `pnpm check`, `pnpm test` (93 tests) and `pnpm build` pass. Browser checks ran on the built site with Chromium; Keystatic checks ran on a disposable copy of the project.
+`pnpm lint`, `pnpm check`, `pnpm test` (98 tests) and `pnpm build` pass. Browser checks ran on the built site with Chromium; Keystatic checks ran on a disposable copy of the project.
 
 ## Rulings
 
@@ -58,4 +58,22 @@ baseline_revision: "5b9ddb19e0d209822570753aa642d774ff6ed708"
 
 ## Review
 
-Low level, inline. No independent review yet. Defects found and fixed while checking: logo hidden behind the pin, one finger did not scroll the page, Leaflet error when leaving during a zoom, open pin under the credit on phones, coordinate field unreadable in the dark theme of Keystatic.
+Low level first, then the medium review recorded below. Defects found and fixed while checking: logo hidden behind the pin, one finger did not scroll the page, Leaflet error when leaving during a zoom, open pin under the credit on phones, coordinate field unreadable in the dark theme of Keystatic.
+
+## Code Review
+
+### 2027-01-01
+
+Medium level, PR #17 at `b6b5bec`. 0 `decision-needed`, 8 `patch`, 1 `defer`, 0 rejected. The seven behaviour findings were reproduced in the browser or with the real functions; the test finding, with Vitest.
+
+- [x] [Review][Patch] Opening a group while a card is open returns the map to the card, and the group stays off screen (REQ-14) [src/lib/refuge-map.ts:133]
+- [x] [Review][Patch] A zoom brings the map back to an open card that the visitor had dragged out of view [src/lib/refuge-map.ts:212]
+- [x] [Review][Patch] At the maximum zoom, a spread group can cover a neighbouring pin (REQ-13, REQ-15) [src/lib/pin-groups.ts:38]
+- [x] [Review][Patch] Dragging during the flight to a group leaves the old groups and button states (REQ-13) [src/lib/refuge-map.ts:238]
+- [x] [Review][Patch] Ctrl and wheel over an open card zooms the page, not the map (REQ-21) [src/lib/refuge-map.ts:260]
+- [x] [Review][Patch] The name of a pin focused by keyboard can be cut off at the edge of the map (INV-3) [src/lib/refuge-map.ts:168]
+- [x] [Review][Patch] An invalid coordinate restored from a Keystatic draft shows an empty field that blocks the save [src/components/admin/coordinate-field.tsx:26]
+- [x] [Review][Patch] `pnpm test` fails when no refuge has a position, a state that REQ-08 allows [src/content/refugios.test.ts:20]
+- [x] [Review][Defer] A rejected logo address does not block the save, and the old logo stays [src/components/admin/logo-field.tsx:202] — deferred: it was there before this change
+
+All eight patches are applied. Lint, types, 98 tests and build pass; the browser and Keystatic checks were repeated on the result. An invalid coordinate in a draft now comes back as it was typed, next to its message.
