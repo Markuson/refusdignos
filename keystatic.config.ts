@@ -3,7 +3,9 @@
 
 import { collection, config, fields, singleton } from '@keystatic/core';
 import { cloudinaryField } from './src/components/admin/cloudinary-field';
+import { coordinateField } from './src/components/admin/coordinate-field';
 import { logoField } from './src/components/admin/logo-field';
+import { MAX_LATITUDE, MAX_LONGITUDE } from './src/lib/coordinate';
 import { DEFAULT_VALUE_ICON, VALUE_ICONS } from './src/lib/value-icons';
 
 /**
@@ -112,14 +114,15 @@ const storage = import.meta.env.DEV
 /**
  * Story 1.2: refugios collection, scoped to the 9 editable text fields from
  * `src/content/config.ts`'s Zod schema, plus (Story 1.3) `imagenes` via the
- * hand-built `cloudinaryField`. `localizacion` and `ogImage` stay declared as
+ * hand-built `cloudinaryField` and `localizacion` (the position on the map) via
+ * the hand-built `coordinateField`. `ogImage` stays declared as
  * `fields.ignored()` -- NOT omitted -- because `@keystatic/core@0.5.51`'s
  * `parseEntry`/`serializeEntryToFiles` drop any frontmatter key absent from
  * the schema on save. Omitting them would silently destroy any future
- * ogImage/localizacion value on first edit. `fields.ignored()` round-trips
- * the on-disk value untouched and renders no input, so these stay invisible
- * to the editor. Both are confirmed unused across all 17 refugio files and
- * have no rendering-surface wiring, so leaving them ignored is safe.
+ * ogImage value on first edit. `fields.ignored()` round-trips
+ * the on-disk value untouched and renders no input, so it stays invisible
+ * to the editor. It is confirmed unused across all 17 refugio files and has no
+ * rendering-surface wiring, so leaving it ignored is safe.
  *
  * `fechaPublicacion` gets the same `fields.ignored()` treatment for the same
  * reason: it's not in the Zod schema (Zod silently strips unknown keys, so its
@@ -170,6 +173,17 @@ export default config({
         }),
         altitud: fields.text({ label: 'Altitud' }),
         capacidad: fields.text({ label: 'Capacidad' }),
+        localizacion: fields.object(
+          {
+            lat: coordinateField({ label: 'Latitud', max: MAX_LATITUDE }),
+            lng: coordinateField({ label: 'Longitud', max: MAX_LONGITUDE }),
+          },
+          {
+            label: 'Posición en el mapa',
+            description:
+              'Si dejas los dos campos vacíos, el refugio no aparece en el mapa, pero sí en el listado. Para rellenarlos, busca el refugio en Google Maps y haz clic derecho sobre él (en el móvil, mantén pulsado). Verás dos números, por ejemplo 42.34510, -0.61256: el primero es la latitud y el segundo la longitud. Copia también el signo menos si lo hay: sin él, el refugio saldrá en otro sitio.',
+          }
+        ),
         descripcionCorta: fields.text({
           label: 'Descripción corta',
           multiline: true,
@@ -201,7 +215,6 @@ export default config({
           },
         ),
         // Preserved but out of scope for this story -- see block comment above.
-        localizacion: fields.ignored(),
         ogImage: fields.ignored(),
         fechaPublicacion: fields.ignored(),
         // Unused in practice -- every existing entry has an empty body. This

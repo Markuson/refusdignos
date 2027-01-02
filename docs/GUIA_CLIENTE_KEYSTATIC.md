@@ -33,6 +33,8 @@ entrar en el panel, pero cualquier intento de guardar fallará.
    | **Ubicación** | Sí | Dónde se encuentra el refugio. |
    | **Altitud** | No | Altitud del refugio. |
    | **Capacidad** | No | Número de plazas. |
+   | **Posición en el mapa: Latitud** | No | Primer número de la posición del refugio, entre -90 y 90. Ver "Cómo poner un refugio en el mapa", más abajo. |
+   | **Posición en el mapa: Longitud** | No | Segundo número de la posición, entre -180 y 180. |
    | **Descripción corta** | Sí | Resumen breve que aparece en el listado de refugios y en la portada. |
    | **Descripción larga** | Sí | Descripción completa que aparece en la página propia del refugio. |
    | **Brindado a** | No | A quién está dedicado o brindado el refugio, si aplica. |
@@ -43,6 +45,23 @@ entrar en el panel, pero cualquier intento de guardar fallará.
    Al final del formulario verás también un campo grande de texto llamado
    **"Contenido (no utilizado)"**: como indica su nombre, no se usa en ningún refugio
    -- déjalo vacío y no le des importancia.
+
+### Cómo poner un refugio en el mapa
+
+El mapa de la página `/refugios` muestra solo los refugios que tienen rellenos los dos
+campos, **Latitud** y **Longitud**. Si falta uno, o los dos, el refugio no sale en el
+mapa, pero sigue apareciendo en el listado.
+
+1. Busca el refugio en [Google Maps](https://www.google.com/maps).
+2. Haz clic derecho justo encima del refugio (en el móvil, mantén pulsado). Verás dos
+   números separados por una coma, por ejemplo `42.34510, -0.61256`.
+3. Copia el primero en **Latitud** (`42.34510`) y el segundo en **Longitud**
+   (`-0.61256`), cada uno en su campo y sin la coma que los separa.
+4. **Copia también el signo menos** si lo hay. Sin él, el refugio saldrá en otro sitio:
+   `0.61256` está al este de `-0.61256`, a unos 100 km.
+
+Para quitar un refugio del mapa, vacía los dos campos y guarda. Si un número no es
+válido, verás un mensaje en rojo debajo del campo y no podrás guardar.
 
 ## 3. Cómo subir las fotos
 

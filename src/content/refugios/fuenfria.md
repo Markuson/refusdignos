@@ -2,6 +2,9 @@
 title: Refugio de la Fuenfría
 ubicacion: Loarre, Hoya de Huesca, Huesca
 altitud: 1640m
+localizacion:
+  lat: 42.3451
+  lng: -0.61256
 descripcionCorta: >-
   Refugio de montaña libre junto a la fuente de la Fuenfría, a solo 2 km del
   Castillo de Loarre. Construido hace más de 30 años reutilizando piedra de las

@@ -2,6 +2,9 @@
 title: "Refugio de Santa Marina"
 ubicacion: "Loarre, Hoya de Huesca, Huesca"
 altitud: "1337m"
+localizacion:
+  lat: 42.34276
+  lng: -0.64753
 
 descripcionCorta: "Refugio sólido junto a la ermita de Santa Marina, en lo alto de la sierra de Loarre, con vistas sobre buena parte de la Hoya de Huesca. Punto de peregrinación cada 15 de mayo."
 

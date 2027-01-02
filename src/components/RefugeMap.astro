@@ -1,0 +1,534 @@
+---
+// Component: RefugeMap.astro
+// Description: Topographic map with a pin for every refuge that has a position.
+// It renders nothing when no refuge has one.
+
+import type { CollectionEntry } from 'astro:content';
+import 'leaflet/dist/leaflet.css';
+import Peak1 from '../assets/peaks/peak-1.svg';
+import { buildCloudinaryUrl } from '../lib/cloudinary';
+import { formatAltitude, knownValue, mapPosition } from '../lib/refugio';
+
+interface Props {
+  refugios: CollectionEntry<'refugios'>[];
+}
+
+const refuges = Astro.props.refugios.flatMap(({ slug, data }) => {
+  const position = mapPosition(data.localizacion);
+  if (!position) return [];
+  const altitude = knownValue(data.altitud);
+  return [
+    {
+      ...position,
+      href: `/refugios/${slug}`,
+      name: data.title,
+      location: data.ubicacion,
+      photo: data.imagenes[0],
+      facts: [altitude && formatAltitude(altitude), knownValue(data.capacidad)]
+        .filter(Boolean)
+        .join(' · '),
+    },
+  ];
+});
+---
+
+{
+  refuges.length > 0 && (
+    <div class="map-frame" data-refuge-map>
+      <div class="viewport">
+        <div class="controls">
+          <button type="button" data-map-zoom-in aria-label="Acercar" title="Acercar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button type="button" data-map-zoom-out aria-label="Alejar" title="Alejar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="frame-all"
+            data-map-frame-all
+            aria-label="Ver todos los refugios"
+            title="Ver todos los refugios"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            </svg>
+          </button>
+        </div>
+        <div class="canvas" data-map-canvas role="region" aria-label="Mapa de los refugios" />
+      </div>
+
+      <div class="hints">
+        <p>Toca un refugio para ver su ficha.</p>
+        <p class="hint-mouse">Ctrl + rueda para ampliar.</p>
+        <p class="hint-touch">Usa dos dedos para mover y ampliar.</p>
+      </div>
+
+      <template data-map-pin>
+        <button type="button" class="pin">
+          <span class="shape">
+            <svg viewBox="0 0 100 120" aria-hidden="true">
+              <path d="M50 118 34 92A46 46 0 1 1 66 92Z" />
+            </svg>
+            <img class="logo" src="/logo.webp" alt="" />
+            <span class="count" data-pin-count aria-hidden="true" />
+          </span>
+          <span class="name" data-pin-name />
+        </button>
+      </template>
+
+      {refuges.map(({ lat, lng, href, name, location, photo, facts }) => (
+        <template data-map-refuge data-lat={lat} data-lng={lng} data-name={name}>
+          <div class="refuge" role="dialog" aria-label={name} tabindex="-1">
+            <button type="button" class="close" data-card-close aria-label="Cerrar ficha">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            <div class="photo">
+              <img
+                src={buildCloudinaryUrl(photo.publicId, 'w_600,f_auto,q_auto')}
+                alt={photo.alt}
+              />
+              <Peak1 class="peak" aria-hidden="true" />
+            </div>
+            <div class="body">
+              <p class="title">{name}</p>
+              <p class="location">{location}</p>
+              {facts && <p class="facts">{facts}</p>}
+              <a href={href}>Ver refugio</a>
+            </div>
+          </div>
+        </template>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .map-frame {
+    position: relative;
+    isolation: isolate;
+    margin: 30px -8px 0;
+    padding: 8px 8px 0;
+    background: var(--color-card);
+    box-shadow:
+      0 1px 2px #3b2c1733,
+      0 14px 30px #3b2c1738;
+  }
+
+  .map-frame::before,
+  .map-frame::after {
+    content: '';
+    position: absolute;
+    top: -11px;
+    z-index: 2;
+    width: 78px;
+    height: 24px;
+    background: #e78a33d9;
+    pointer-events: none;
+  }
+
+  .map-frame::before {
+    left: -10px;
+    transform: rotate(-33deg);
+  }
+
+  .map-frame::after {
+    right: -10px;
+    transform: rotate(33deg);
+  }
+
+  /* The map needs JavaScript: without it, only the list is left. */
+  @media (scripting: none) {
+    .map-frame {
+      display: none;
+    }
+  }
+
+  .viewport {
+    position: relative;
+  }
+
+  .canvas {
+    height: 470px;
+    isolation: isolate;
+    background: #e9e2cf;
+    font: inherit;
+    /* One finger always scrolls the page. Leaflet handles two fingers, but it claims one too. */
+    touch-action: pan-x pan-y !important;
+  }
+
+  .canvas:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+  }
+
+  .controls button,
+  .close {
+    display: grid;
+    place-items: center;
+    background: var(--color-card);
+    color: var(--color-forest-green);
+    cursor: pointer;
+  }
+
+  .controls button {
+    width: 44px;
+    height: 44px;
+    border-bottom: 1px solid #284c3e2e;
+    box-shadow: 0 2px 8px #14261d40;
+  }
+
+  .controls .frame-all {
+    margin-top: 10px;
+  }
+
+  .controls button[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .controls button[aria-disabled='true'] svg {
+    opacity: 0.4;
+  }
+
+  .controls button:focus-visible,
+  .close:focus-visible {
+    z-index: 1;
+    outline-offset: -3px;
+  }
+
+  .controls svg,
+  .close svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .controls button:hover,
+    .close:hover {
+      background: var(--color-card-secondary);
+    }
+  }
+
+  .hints {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 12px 4px 14px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .hint-touch {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .hint-mouse {
+      display: none;
+    }
+
+    .hint-touch {
+      display: block;
+    }
+  }
+
+  .pin {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .pin:focus-visible {
+    outline: none;
+  }
+
+  .shape {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 3px 4px #14261d73);
+    transform-origin: 50% 100%;
+    transition: transform 0.2s;
+  }
+
+  .shape svg {
+    position: absolute;
+    inset: 0;
+    /* Leaflet raises every SVG of the map, which would cover the logo. */
+    z-index: auto;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--color-card);
+    stroke: var(--color-forest-green);
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+  }
+
+  .shape .logo {
+    position: absolute;
+    top: 14%;
+    left: 15%;
+    width: 70%;
+    height: auto;
+  }
+
+  .pin:is(:hover, :focus-visible, [aria-expanded='true']) .shape {
+    transform: scale(1.14);
+  }
+
+  .pin:is(:hover, :focus-visible, [aria-expanded='true']) svg {
+    stroke: var(--color-terracotta);
+  }
+
+  .pin:focus-visible svg {
+    stroke: var(--color-terracotta-dark);
+    stroke-width: 7;
+  }
+
+  .count {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    background: var(--color-sunrise-orange);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .count:empty {
+    display: none;
+  }
+
+  /* Always in the accessible name; seen on hover and on keyboard focus. */
+  .name {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    padding: 4px 10px;
+    background: var(--color-forest-green);
+    color: var(--color-background-light);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .pin[aria-expanded='false']:focus-visible .name,
+  .pin:not([aria-expanded]):focus-visible .name {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .pin:not([aria-expanded='true']):hover .name {
+      opacity: 1;
+    }
+  }
+
+  .refuge {
+    position: relative;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .refuge:focus {
+    outline: none;
+  }
+
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+  }
+
+  .photo {
+    position: relative;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .peak {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    color: var(--color-card);
+  }
+
+  .body {
+    padding: 4px 20px 18px;
+  }
+
+  .refuge p {
+    margin: 8px 0 0;
+  }
+
+  .refuge .title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .location {
+    color: #4a6a17;
+  }
+
+  .facts {
+    padding-top: 8px;
+    border-top: 1px solid #284c3e2e;
+    font-weight: 500;
+  }
+
+  .refuge .body a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: var(--color-forest-green);
+    color: var(--color-background-light);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .map-frame {
+      margin-inline: 0;
+      padding: 14px 14px 0;
+    }
+
+    .map-frame::before,
+    .map-frame::after {
+      top: -14px;
+      width: 112px;
+      height: 31px;
+    }
+
+    .map-frame::before {
+      left: -30px;
+    }
+
+    .map-frame::after {
+      right: -30px;
+    }
+
+    .canvas {
+      height: 540px;
+    }
+
+    .photo {
+      height: 150px;
+    }
+  }
+
+  /* Elements that Leaflet creates. */
+  .canvas :global(.leaflet-tile-pane) {
+    filter: saturate(0.82) sepia(0.1);
+  }
+
+  /* Fractional zoom leaves hairlines between tiles of 256 px. */
+  .canvas :global(img.leaflet-tile) {
+    width: 257px !important;
+    height: 257px !important;
+    mix-blend-mode: normal;
+  }
+
+  .canvas :global(.leaflet-marker-icon:is(:hover, :focus-within)) {
+    z-index: 10000 !important;
+  }
+
+  .canvas :global(.leaflet-control-attribution) {
+    padding: 2px 8px;
+    background: #fffefae6;
+    color: var(--color-forest-green);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .canvas :global(.leaflet-control-attribution a) {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .canvas :global(.leaflet-popup-content-wrapper) {
+    padding: 0;
+    border-radius: 0;
+    background: var(--color-card);
+    color: inherit;
+    box-shadow:
+      0 2px 3px #3b2c1733,
+      0 16px 30px #14261d59;
+  }
+
+  .canvas :global(.leaflet-popup-content-wrapper::after) {
+    content: '';
+    display: block;
+    height: 9px;
+    background: var(--stripes);
+  }
+
+  .canvas :global(.leaflet-popup-content) {
+    margin: 0;
+  }
+
+  .canvas :global(.leaflet-popup-tip) {
+    background: var(--color-yellow);
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  import { setupRefugeMap } from '../lib/refuge-map';
+
+  let teardown: (() => void) | undefined;
+
+  function stopMap() {
+    teardown?.();
+    teardown = undefined;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    stopMap();
+    const frame = document.querySelector<HTMLElement>('[data-refuge-map]');
+    if (frame) teardown = setupRefugeMap(frame);
+  });
+  document.addEventListener('astro:before-swap', stopMap);
+</script>

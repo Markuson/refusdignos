@@ -3,6 +3,9 @@ title: "Refugio Santa Isabel"
 ubicacion: "Macizo de Cotiella, Huesca, Aragón, España"
 altitud: "1628m"
 capacidad: "8 personas"
+localizacion:
+  lat: 42.53662
+  lng: 0.25261
 
 descripcionCorta: "Refugio de montaña en el Macizo de Cotiella. Accesible por pista de peaje desde Saravillo. Punto de partida para ascensiones a Cotiella y sede de la romería a Santa Isabel."
 

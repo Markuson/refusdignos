@@ -2,6 +2,9 @@
 title: "Refugio de la Peguera"
 ubicacion: "Saravillo, Valle de Chistau, Sobrarbe, Huesca"
 altitud: "1328m"
+localizacion:
+  lat: 42.56572
+  lng: 0.21966
 
 descripcionCorta: "Refugio libre en el GR-15 entre Saravillo y Lafortunada, junto a la Punta Peguera y muy cerca del Parque Nacional de Ordesa y Monte Perdido."
 

@@ -3,6 +3,9 @@ title: "Refugio Bonicaparra"
 ubicacion: "Sierra de la Demanda, Ezcaray, La Rioja"
 altitud: "1265m"
 capacidad: "8 personas"
+localizacion:
+  lat: 42.31266
+  lng: -2.96249
 
 descripcionCorta: "Refugio de montaña gratuito con instalaciones básicas que incluyen agua potable, chimenea y mesa. Accesible por carretera."
 

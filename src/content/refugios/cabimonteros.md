@@ -3,6 +3,9 @@ title: "Refugio Cabimonteros"
 ubicacion: "Arnedillo, La Rioja"
 altitud: "1320"
 capacidad: "8 personas"
+localizacion:
+  lat: 42.25805
+  lng: -2.22536
 
 descripcionCorta: "Situado en el municipio de Arnedillo, en La Rioja, este refugio ofrece un ambiente acogedor en medio de hermosos paisajes montañosos. Con vistas espectaculares y la calma que solo la naturaleza puede ofrecer, es el lugar perfecto para descansar tras una jornada de senderismo."
 

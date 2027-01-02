@@ -1,5 +1,6 @@
 // Content Collections Configuration for RefugiosLibresDignos
 import { defineCollection, z } from 'astro:content';
+import { MAX_LATITUDE, MAX_LONGITUDE } from '../lib/coordinate';
 
 // Story 1.3: a Cloudinary `public_id`, never a full URL. `cloudinaryField`
 // (src/components/admin/cloudinary-field.tsx) stores exactly this shape when
@@ -49,11 +50,14 @@ const refugiosCollection = defineCollection({
       )
       .min(1),
 
-    // Optional geolocation (for future map feature in Iteration III)
-    localizacion: z.object({
-      lat: z.number(),
-      lng: z.number(),
-    }).optional(),
+    // Position on the map of `/refugios`. Keystatic stores an empty group, or only
+    // one of the numbers, when the editor leaves fields empty: see `mapPosition`.
+    localizacion: z
+      .object({
+        lat: z.number().min(-MAX_LATITUDE).max(MAX_LATITUDE).nullish(),
+        lng: z.number().min(-MAX_LONGITUDE).max(MAX_LONGITUDE).nullish(),
+      })
+      .nullish(),
 
     // SEO
     seoTitle: z.string().optional(),
